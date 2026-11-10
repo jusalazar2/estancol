@@ -30,5 +30,5 @@ urlpatterns = [
     path('productos/', Productos.cargarInicio , name='productos'),
     path('servicios/', Servicios.cargarInicio , name='servicios'),
     path('contactenos/', Contactenos.cargarInicio , name='contactenos'),
-    path('enviar_correo/', Inicio.enviar_correo, name='enviar_correo'),
+    path('enviar_correo/', Contactenos.enviar_correo, name='enviar_correo'),
 ]
