@@ -861,95 +861,89 @@
         </div>
         <div class="col-md-7 col-lg-8">
           <h4 class="mb-3">Datos de contacto</h4>
-          <form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
-            {% csrf_token %}
-            <div class="row g-3">
-              <div class="col-sm-6">
-                <label for="firstName" class="form-label">Nombres</label>
-                <input type="text" class="form-control" id="firstName" placeholder="" value="" required>
-                <div class="invalid-feedback">
-                  Valid first name is required.
+           <form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
+              {% csrf_token %}
+              <div class="row g-3">
+                
+                <h5 class="mb-1 mt-4 text-primary">Información Comercial</h5>
+                
+                <div class="col-md-6">
+                  <label for="nombre_empresa" class="form-label">Nombre o Razón Social</label>
+                  <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" placeholder="Ej. Juan Pérez o Empresa SAS" required>
+                  <div class="invalid-feedback">Por favor ingrese su nombre o el de su empresa.</div>
                 </div>
-              </div>
-  
-              <div class="col-sm-6">
-                <label for="lastName" class="form-label">Apellidos</label>
-                <input type="text" class="form-control" id="lastName" placeholder="" value="" required>
-                <div class="invalid-feedback">
-                  Valid last name is required.
+
+                <div class="col-md-6">
+                  <label for="telefono" class="form-label">Teléfono / Celular de contacto</label>
+                  <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 312 345 6789" required>
+                  <div class="invalid-feedback">Un número de contacto es requerido.</div>
                 </div>
-              </div>
-  
-              
-              <div class="col-12">
-                <label for="email" class="form-label">Correo electronico <span class="text-body-secondary">(Optional)</span></label>
-                <input type="email" class="form-control" id="email" placeholder="Correo@ejemplo.com">
-                <div class="invalid-feedback">
-                  Please enter a valid email address for shipping updates.
+
+                <div class="col-12">
+                  <label for="correo" class="form-label">Correo electrónico</label>
+                  <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+                  <div class="invalid-feedback">Ingrese un correo válido para enviarle la cotización.</div>
                 </div>
-              </div>
-  
-              <div class="col-12">
-                <label for="address" class="form-label">Direecion</label>
-                <input type="text" class="form-control" id="address" placeholder="" required>
-                <div class="invalid-feedback">
-                  Please enter your shipping address.
+
+                <h5 class="mb-1 mt-4 text-primary">Detalles de Ubicación</h5>
+
+                <div class="col-md-4">
+                  <label for="pais" class="form-label">País</label>
+                  <select class="form-select" id="pais" name="pais" required>
+                    <option value="">Seleccione...</option>
+                    <option value="Colombia" selected>Colombia</option>
+                    <option value="Otro">Otro</option>
+                  </select>
                 </div>
-              </div>
-  
-              
-              
-              
-              <div class="col-md-5">
-                <label for="country" class="form-label">Pais</label>
-                <select class="form-select" id="country" required>
-                  <option value="">Selecione...</option>
-                  <option>Colombia</option>
-                  <option>United States</option>
-                </select>
-                <div class="invalid-feedback">
-                  Please select a valid country.
+
+                <div class="col-md-4">
+                  <label for="municipio" class="form-label">Ciudad / Municipio</label>
+                  <input type="text" class="form-control" id="municipio" name="municipio" placeholder="Ej. Bogotá" required>
                 </div>
-              </div>
-  
-              <div class="col-md-4">
-                <label for="state" class="form-label">Municipio</label>
-                <select class="form-select" id="state" required>
-                  <option value="">Selecione...</option>
-                  <option>Bogota</option>
-                  <option>California</option>
-                </select>
-                <div class="invalid-feedback">
-                  Please provide a valid state.
+
+                <div class="col-md-4">
+                  <label for="direccion" class="form-label">Dirección exacta</label>
+                  <input type="text" class="form-control" id="direccion" name="direccion" required>
                 </div>
-              </div>
-  
-              <div class="col-md-3">
-                <label for="zip" class="form-label">Barrio</label>
-                <input type="text" class="form-control" id="zip" placeholder="" required>
-                <div class="invalid-feedback">
-                  Zip code required.
+
+                <h5 class="mb-1 mt-4 text-primary">Requerimientos del Proyecto</h5>
+
+                <div class="col-md-6">
+                  <label for="tipo_estanteria" class="form-label">Tipo de Estantería de interés</label>
+                  <select class="form-select" id="tipo_estanteria" name="tipo_estanteria" required>
+                    <option value="">Seleccione una opción...</option>
+                    <option value="Carga Pesada (Paletización)">Carga Pesada (Paletización)</option>
+                    <option value="Carga Semipesada (Picking)">Carga Semipesada (Picking)</option>
+                    <option value="Carga Liviana (Ángulo ranurado)">Carga Liviana (Ángulo ranurado)</option>
+                    <option value="Mezzanine / Estructura">Mezzanine / Estructura</option>
+                    <option value="Cantilever">Cantilever</option>
+                    <option value="Drive-in / Drive-through">Drive-in / Drive-through</option>
+                    <option value="No estoy seguro / Necesito asesoría">No estoy seguro / Necesito asesoría</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="capacidad_carga" class="form-label">Capacidad de carga esperada (por nivel)</label>
+                  <select class="form-select" id="capacidad_carga" name="capacidad_carga">
+                    <option value="No especificada">Seleccione (Opcional)...</option>
+                    <option value="Menos de 100 kg">Menos de 100 kg</option>
+                    <option value="De 100 kg a 500 kg">De 100 kg a 500 kg</option>
+                    <option value="De 500 kg a 1000 kg">De 500 kg a 1000 kg</option>
+                    <option value="Más de 1000 kg">Más de 1000 kg</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="observaciones" class="form-label">Observaciones Adicionales</label>
+                  <textarea class="form-control" id="observaciones" name="observaciones" rows="4" placeholder="Indique las dimensiones del espacio (Alto, Ancho, Fondo), el tipo de producto a almacenar, o cualquier otro requerimiento específico..." required></textarea>
+                  <div class="invalid-feedback">Por favor, detalle brevemente su requerimiento.</div>
                 </div>
               </div>
 
-              <div class="col-12">
-                <label for="observaciones" class="form-label">Observaciones</label>
-                <textarea class="form-control" id="observaciones" placeholder="Escribe tus observaciones aquí..." required></textarea>
-                <div class="invalid-feedback">
-                  Por favor, ingresa una observación válida.
-                </div>
-              </div>
+              <hr class="my-4">  
 
-
-            </div>
-
-            
-  
-            <hr class="my-4">  
-         
-  
-            <button class="w-100 btn btn-outline-success btn-lg" type="submit">Enviar datos</button>
-          </form>
+              <button class="w-100 btn btn-success btn-lg" type="submit">Solicitar Cotización</button>
+            </form>
 
           {% if messages %}
             {% for message in messages %}

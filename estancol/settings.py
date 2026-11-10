@@ -12,21 +12,6 @@ https://docs.djangoproject.com/en/5.0/ref/settings/
 
 from pathlib import Path
 import os
-import ssl
-EMAIL_SSL_CONTEXT = ssl._create_unverified_context()
-
-#correo electronico
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-#EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
-EMAIL_HOST = 'smtp.estanteriasdecolombia.com'
-
-EMAIL_PORT = 587  # Cambia 465 por 587
-EMAIL_USE_TLS = True  # Activa TLS
-EMAIL_USE_SSL = False  # Desactiva SSL (no usar SSL y TLS juntos)
-
-EMAIL_HOST_USER = 'proyectos@estanteriasdecolombia.com'  # Cambia esto por tu correo
-EMAIL_HOST_PASSWORD = 'Email$Edc.8931'  # Usa una contraseña segura o una app password
 
 # Deshabilitar verificación de certificado (solo para pruebas locales)
 #EMAIL_SSL_CONTEXT = ssl._create_unverified_context()
@@ -153,8 +138,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # settings.py
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST = 'mail.estanteriasdecolombia.com' 
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
-EMAIL_HOST_USER = 'tec.juan.0927cacd@gmail.com' # Tu correo de Gmail
-EMAIL_HOST_PASSWORD = 'shhs jkep rspl yqrt' # La contraseña de 16 caracteres generada en el paso 1
+EMAIL_HOST_USER = 'proyectos@estanteriasdecolombia.com' # Tu correo corporativo completo
+EMAIL_HOST_PASSWORD = 'Email$Edc.8931' # La contraseña real de ese correo
+
