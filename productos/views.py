@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
-# Create your views here.
+from .catalogo import cargar_catalogo
+
+
 def cargarInicio(request):
-    return render(request, 'productos.html')
+    return render(request, 'productos.html', cargar_catalogo())

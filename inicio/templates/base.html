@@ -278,109 +278,25 @@
                     Catalogo 
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <li><a class="dropdown-item" href="#">Estanterias &raquo;</a>
+                    {% for cat in menu_catalogo %}
+                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ cat.uid }}">{{ cat.titulo }} &raquo;</a>
                         <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Estanteria liviana &raquo;</a>
+                            {% for e in cat.elementos %}
+                            {% if e.subcategoria %}
+                            <li><a class="dropdown-item" href="#">{{ e.subcategoria }} &raquo;</a>
                                 <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Liviana_eco">Liviana eco</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Liviana_standard">Liviana standard</a></li>
+                                    {% for p in e.productos %}
+                                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ p.id }}">{{ p.titulo }}</a></li>
+                                    {% endfor %}
                                 </ul>
                             </li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_bibliofijos">Estanteria bibliofijos</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_semipesada">Estanteria semipesada</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_pesada">Estanteria pesada</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_superpesada">Estanteria super pesada</a></li>
+                            {% else %}
+                            <li><a class="dropdown-item" href="{% url 'productos' %}#{{ e.producto.id }}">{{ e.producto.titulo }}</a></li>
+                            {% endif %}
+                            {% endfor %}
                         </ul>
                     </li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_mezanine">Mezanine</a></li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_cantilever">Cantilever</a></li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_superpesada">Complementos de estanterias &raquo;</a>
-                        <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Complementos entrepisos &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_troquelado">Entrepiso troquelado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_ranurado">Entrepiso ranurado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_malla">Entrepiso malla</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Complementos entrepaños &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_galvanizado">Entrepaños tipo galvanizado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_madera">Entrepaños tipo madera</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_malla">Entrepaños tipo malla</a></li>
-                                </ul>
-                            </li>                            
-                        </ul>
-                    </li>
-                    
-                    <!--
-                    <li><a class="dropdown-item" href="#">Mobiliario &raquo;</a>
-                        <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Estaciones de trabajo &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_california">Estacion tipo california</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_vertix">Estacion tipo vertix</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_boomerang">Estacion tipo boomerang</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_linear">Estacion tipo linear</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_póli">Estacion tipo póli</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Mesas de juntas &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_circular">Mesa tipo circular</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_elipticas">Mesa tipo elipticas</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_rectas">Mesa tipo rectas</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_irregulares">Mesa tipo irregulares</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Oficina gerencial &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_dynamo">Gerencial tipo dynamo</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_imperial">Gerencial tipo imperial</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_block">Gerencial tipo block</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_stylus">Gerencial tipo stylus</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_dynamix">Gerencial tipo dynamix</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_otros_tipos">Gerencial otros tipos</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Recepciones &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_tipo_morp8">Recepcion tipo morp8</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_circular">Recepcion circular</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_otros_tipos">Recepcion otros tipos</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Complementos de mobiliarios &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivadores">Archivadores</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Apoyos">Apoyos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Muebles_compactos">Muebles compactos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gabinetes_aereos">Gabinetes aereos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Lockers">Lockers</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Muebles en formica &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Apoyos_y_bases">Apoyos y bases</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Archivo movil &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_manual">Archivo tipo manual</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_mecanico">Archivo tipo mecanico</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_especial">Archivo tipo especial</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Divisiones modulares &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Divisiones_y_puertas_en_vidrios">Divisiones y puertas en vidrios</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Vidrio_templado">Vidrio templado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Vidrio_proyectante">Vidrio proyectante</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    -->
+                    {% endfor %}
                 </ul>
               </li>
 

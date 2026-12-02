@@ -1,0 +1,610 @@
+{
+  "_ayuda": [
+    "Para agregar un producto: copie un bloque de 'productos' y cambie sus datos.",
+    "Para agregar una categoría: agregue un bloque a 'categorias' (aparece sola en el menú y en la página).",
+    "Un elemento de una categoría es un producto, o un grupo: {\"subcategoria\": \"Nombre\", \"productos\": [...]}.",
+    "Las rutas de imágenes y PDFs son relativas a la carpeta static/ (respete mayúsculas y minúsculas).",
+    "Campos opcionales de producto: encabezado, nombre, ficha_tecnica, proyectos (lista de ids de 'proyectos'), contacto (true/false).",
+    "Campo opcional de proyecto: portada (por defecto, la primera imagen)."
+  ],
+  "descargas": [
+    {
+      "titulo": "Estaciones de trabajo",
+      "archivo": "pdf/CATALOGO MOBILIARIO - ESTANCOL.pdf"
+    },
+    {
+      "titulo": "Estanteria Mezzanine",
+      "archivo": "pdf/CATALOGO (Mezzanine Cantilever).pdf"
+    },
+    {
+      "titulo": "Sillas interlocutoras",
+      "archivo": "pdf/Catalogo interlocutoras y tandem ESTANCOL.PDF"
+    },
+    {
+      "titulo": "Sillas",
+      "archivo": "pdf/Catalogo sillas - ESTANCOL.PDF"
+    },
+    {
+      "titulo": "Estanteria",
+      "archivo": "pdf/CATALOGO ESTANTERIA - ESTANCOL.pdf"
+    }
+  ],
+  "categorias": [
+    {
+      "titulo": "Estanterias",
+      "elementos": [
+        {
+          "id": "Estanteria_superpesada",
+          "titulo": "Estanteria superpesada",
+          "nombre": "Super pesada",
+          "descripcion": "Elaborada en Acero Cold Rolled de más alto calibre (12) lo cual hace que la estructura soporte hasta 2.500 kilogramos con un 25% adicional de tolerancia. Se implementa para alturas que llegan a los 12 metros sin seccionar. La estantería superpesada es un sistema de almacenamiento extremadamente robusto y resistente diseñado para manejar cargas excepcionalmente pesadas y de gran volumen. Fabricada con materiales de alta resistencia, como acero de gran calibre y refuerzos adicionales, esta estantería está diseñada para soportar cargas que van más allá de las capacidades de las estanterías estándar o pesadas. Su estructura sólida y duradera proporciona una máxima estabilidad y seguridad incluso bajo cargas extremas, lo que la convierte en la elección ideal para almacenar maquinaria pesada, materiales de construcción de gran tamaño, y otros productos de peso considerable en entornos industriales y de almacenamiento intensivo. La estantería superpesada ofrece una solución confiable y eficiente para el almacenamiento de cargas extremadamente pesadas, permitiendo una gestión efectiva del espacio y garantizando la seguridad tanto para los productos almacenados como para el personal que trabaja en el almacén.",
+          "imagen": "images/Estanteria-super-pesada/Producto.jpg",
+          "ficha_tecnica": "images/Estanteria-super-pesada/Ficha tecnica.png",
+          "proyectos": [
+            "Hospital-pitalito",
+            "World-Cargo-Group",
+            "Snr",
+            "Informatica-Documental"
+          ],
+          "contacto": true
+        },
+        {
+          "id": "Estanteria_pesada",
+          "titulo": "Estanteria pesada",
+          "descripcion": "La estantería pesada cuenta con una resistencia a la carga de 2.000 kilogramos por nivel, con una tolerancia adicional del 25% por encima del peso máximo establecido. Elaborado en Acero Cold Rolled calibre 14, como el peso que debe tolerar es más alto que en la estantería semipesada, se puede fabricar en alturas de 10 metros La estantería pesada es un sistema de almacenamiento robusto y resistente diseñado para soportar cargas pesadas y voluminosas. Construida con materiales duraderos como acero de alta calidad, esta estantería ofrece una solución confiable para el almacenamiento de productos grandes, maquinaria pesada, y materiales de construcción, entre otros. Su diseño modular permite una fácil adaptación a diferentes espacios y necesidades de almacenamiento, mientras que su estructura sólida garantiza una óptima estabilidad y seguridad. Gracias a su capacidad para soportar cargas pesadas, la estantería pesada es ideal para almacenes industriales, centros de distribución, y cualquier entorno donde se requiera almacenar productos pesados de manera segura y eficiente.",
+          "imagen": "images/estanteria-pesada/Producto.jpg",
+          "ficha_tecnica": "images/estanteria-pesada/Ficha tecnica.png",
+          "proyectos": [
+            "Business-People-Unlimited",
+            "Consolidacion-Territorial",
+            "Ecopetrol"
+          ],
+          "contacto": true
+        },
+        {
+          "id": "Estanteria_semipesada",
+          "titulo": "Estanteria semipesada",
+          "nombre": "Estantería semipesada",
+          "descripcion": "La estantería semipesada, también conocida como estantería de media carga o mini rack, ha sido diseñada específicamente para almacenar mercancía de tamaño mediano y pequeño, facilitando su manipulación manual de forma directa e inmediata. Este sistema proporciona un acceso sencillo y rápido a las distintas unidades de carga almacenadas de manera directa. Además, permite mantener el orden, visualizar todos los productos, mantener una alta rotación de stock y acceder de manera inmediata a todas las unidades de carga. Con un diseño innovador que reduce los costos de construcción, esta estantería aprovecha al máximo el espacio tanto en superficie como en altura. Además, destaca por su alta resistencia, siendo considerado el sistema de carga manual más robusto disponible en el mercado. Es la solución ideal para el almacenaje de mercancía que requiere manipulación manual, como cajas y archivos (productos no estibados), y ofrece una capacidad de modulación y adaptación a diferentes tamaños según las necesidades de almacenamiento del cliente.",
+          "imagen": "images/Estanteria-semipesada/Producto.JPG",
+          "ficha_tecnica": "images/Estanteria-semipesada/Ficha tecnica.png",
+          "proyectos": [
+            "Business-People-Unlimited2",
+            "Electrohuila",
+            "Panamericana"
+          ],
+          "contacto": true
+        },
+        {
+          "id": "Estanteria_bibliofijos",
+          "titulo": "Estanteria bibliofijos",
+          "nombre": "Biblio Fijos",
+          "descripcion": "Estantería de biblio fijos fabricada con una combinación elegante de metal y madera a la preferencia, que aporta un toque moderno y sofisticado a cualquier ambiente. Sus líneas limpias y su estructura robusta inspiran confianza en su durabilidad y funcionalidad. Los estantes, perfectamente espaciados, están diseñados para sostener libros de diferentes tamaños y pesos, mientras que los bordes elevados garantizan que los libros se mantengan en su lugar de manera segura. Cada detalle está cuidadosamente considerado: los soportes de metal en forma de \"L\" proporcionan estabilidad adicional y un estilo industrial chic, mientras que los tornillos a la vista añaden un toque de autenticidad. Además, su diseño modular permite una fácil personalización y expansión según las necesidades de almacenamiento. Esta estantería de biblio fijos en metal no solo es una pieza funcional para organizar tus libros, sino también una declaración de estilo que complementará cualquier decoración moderna o contemporánea.",
+          "imagen": "images/Estanteria-bibliofijos/Producto.png",
+          "ficha_tecnica": "images/Estanteria-bibliofijos/ficha tecnica.png",
+          "proyectos": [
+            "Sanidad",
+            "convoy"
+          ],
+          "contacto": true
+        },
+        {
+          "subcategoria": "Estanteria liviana",
+          "productos": [
+            {
+              "id": "Liviana_eco",
+              "titulo": "Liviana eco",
+              "encabezado": "Estanteria liviana",
+              "descripcion": "La estantería Liviana Eco es un sistema de almacenamiento diseñado para ofrecer flexibilidad y durabilidad. Está fabricada con parales que presentan perforaciones en distintos niveles, permitiendo la colocación y ajuste de entrepaños según las necesidades específicas. Estos entrepaños se aseguran con tornillos y están hechos de materiales de alta durabilidad. Este tipo de estantería está construida con lámina CR, lo que le confiere una estructura ligera y fácil de montar. Además, su diseño facilita una disposición más sencilla al final de su vida útil. La estantería Liviana Eco es ideal para aplicaciones que requieren una solución de almacenamiento sencilla y sostenible.",
+              "imagen": "images/Liviana-eco/Producto.jpg",
+              "ficha_tecnica": "images/Liviana-eco/Ficha tecnica.png",
+              "proyectos": [
+                "invima"
+              ],
+              "contacto": true
+            },
+            {
+              "id": "Liviana_standard",
+              "titulo": "Liviana standard",
+              "encabezado": "Estanteria liviana",
+              "nombre": "Liviana Standard",
+              "descripcion": "La estantería liviana standard es una opción más convencional a diferencia de los ecos no tiene perforaciones y sus entrepaños no dependen de ellas permitiendo su ubicación en Cualquier nivel deseado. Está diseñada para ser resistente y duradera, pero a la vez liviana en comparación con estanterías Industriales o de mayor capacidad de carga. Estas estanterías suelen estar fabricadas en acero o lámina y recubierto de pintura Electrostática para proteger contra la corrosión y pueden soportar Pesos moderados. Son comunes en entornos de oficina, hogar o comerciales donde se necesita almacenamiento adicional que sea fácil De montar y mover si es necesario.",
+              "imagen": "images/Liviana-Standard/Producto.jpg",
+              "ficha_tecnica": "images/Liviana-Standard/Ficha tecnica.png",
+              "proyectos": [
+                "invima"
+              ],
+              "contacto": true
+            }
+          ]
+        },
+        {
+          "id": "Estanteria_mezanine",
+          "titulo": "Mezanine",
+          "descripcion": "Es una estructura que permiten multiplicar la superficie y altura útil, para disponer de más zonas de almacenaje, de trabajo o incluso de oficinas. Soluciona los problemas de espacio, es adaptable a las necesidades concretas de cada bodega, estructura o almacén. Una estantería mezanine es un sistema de almacenamiento versátil que combina estanterías convencionales con una estructura de entrepiso elevado. Esta configuración permite aprovechar al máximo el espacio vertical de un almacén u otro tipo de instalación, creando un nivel adicional de almacenamiento sobre el área de trabajo principal. La estructura de mezanine está diseñada para soportar cargas pesadas y proporcionar una plataforma segura para almacenar productos, equipos o materiales. Con accesos estratégicamente ubicados, como escaleras o montacargas, se facilita la movilidad entre los niveles de almacenamiento. Este sistema es ideal para empresas que necesitan maximizar su capacidad de almacenamiento sin expandir físicamente sus instalaciones. Además, la estantería mezanine ofrece flexibilidad, ya que puede adaptarse a diferentes diseños y requisitos de almacenamiento según las necesidades específicas de cada empresa.",
+          "imagen": "images/Mazanine/mezanines1.jpg",
+          "ficha_tecnica": "images/Mazanine/fichaMezzanine.png",
+          "proyectos": [
+            "Doc-Inteligentes",
+            "mountain-food",
+            "JAPON-KOREA"
+          ],
+          "contacto": true
+        },
+        {
+          "id": "Estanteria_cantilever",
+          "titulo": "Cantilever",
+          "nombre": "Estanteria cantiliver",
+          "descripcion": "Sistema de almacenamiento diseñado para cargas largas o de gran volumen, Con este sistema de almacenaje los materiales largos a almacenar a pesar de su largura, tienen varios puntos de apoyo, reforzando la estabilidad de la carga y evitando desplazamientos o curvados indeseados de la misma. La estantería cantiliver es un sistema de almacenamiento diseñado específicamente para productos largos, voluminosos o de forma irregular, como tubos, vigas, tablones, perfiles metálicos, entre otros. Se caracteriza por su estructura abierta y sus brazos horizontales que sobresalen, los cuales proporcionan un soporte seguro para los productos almacenados. La configuración de la estantería cantiliver permite un fácil acceso a los productos, ya que no hay obstrucciones verticales entre los niveles de almacenamiento. Esto facilita la carga y descarga de los artículos con equipos de manejo de materiales, como montacargas o grúas. Este sistema es ampliamente utilizado en almacenes, patios de almacenamiento y centros de distribución donde se manejan productos largos o de gran tamaño. Su versatilidad y capacidad para adaptarse a diferentes tipos de productos lo convierten en una solución eficiente para el almacenamiento de materiales que no se ajustan fácilmente a otros sistemas de estanterías",
+          "imagen": "images/cantiliver/Producto.jpg",
+          "ficha_tecnica": "images/cantiliver/Ficha Tecnica.png",
+          "proyectos": [
+            "cantiliver"
+          ],
+          "contacto": true
+        }
+      ]
+    },
+    {
+      "titulo": "Complementos",
+      "elementos": [
+        {
+          "subcategoria": "Complementos entrepisos",
+          "productos": [
+            {
+              "id": "Entrepiso_troquelado",
+              "titulo": "Entrepiso troquelado",
+              "encabezado": "Complementos entrepisos",
+              "nombre": "Entrepisos Troquelados",
+              "descripcion": "Entrepisos Troquelados: Estos complementos están fabricados con láminas de acero perforadas en patrones específicos, lo que permite una mejor circulación del aire y la luz a través del entrepiso. Además, ofrecen una superficie antideslizante para evitar accidentes y facilitan la limpieza del área de almacenamiento.",
+              "imagen": "images/Complementos/complementos de entrepisos troquelado/imagen principal entrepiso troquelado.JPG"
+            },
+            {
+              "id": "Entrepiso_ranurado",
+              "titulo": "Entrepiso ranurado",
+              "encabezado": "Complementos entrepisos",
+              "nombre": "Entrepisos Ranurados",
+              "descripcion": "Entrepisos Ranurados: Estos complementos presentan ranuras o canales en su superficie, lo que permite el drenaje eficiente de líquidos y evita la acumulación de agua en el entrepiso. Son ideales para entornos donde se manejan productos líquidos o se requiere una buena ventilación para evitar la condensación.",
+              "imagen": "images/Complementos/complemento entrepiso ranurado/imagen principal entrepisos ranurado.JPG"
+            },
+            {
+              "id": "Entrepiso_malla",
+              "titulo": "Entrepiso malla",
+              "encabezado": "Complementos entrepisos",
+              "nombre": "Entrepisos en Malla",
+              "descripcion": "Entrepisos en Malla: Estos complementos están fabricados con paneles de malla metálica, lo que proporciona una superficie abierta que permite una excelente visibilidad y circulación de aire. Son ideales para entornos donde se necesita una ventilación óptima o para almacenar productos que requieren una inspección visual constante.",
+              "imagen": "images/Complementos/complemento de entrepiso malla/imagen entrepiso malla principal.JPG"
+            }
+          ]
+        },
+        {
+          "subcategoria": "Complementos entrepaños",
+          "productos": [
+            {
+              "id": "Entrepaños_tipo_galvanizado",
+              "titulo": "Entrepaños tipo galvanizado",
+              "encabezado": "Complementos entrepaños",
+              "nombre": "Complementos de Tipo Galvanizado para Entrepaños",
+              "descripcion": "Complementos de Tipo Galvanizado para Entrepaños: Estos complementos consisten en una capa de zinc aplicada sobre el acero para proporcionar protección contra la corrosión. Son ideales para entornos industriales o áreas donde la humedad y la exposición a agentes corrosivos son comunes. Los entrepaños galvanizados ofrecen una superficie resistente y duradera para almacenar una variedad de productos y materiales.",
+              "imagen": "images/Complementos/complemento entrepaño galvanizado/imagen principal entrepaños galvanizados.PNG"
+            },
+            {
+              "id": "Entrepaños_tipo_madera",
+              "titulo": "Entrepaños tipo madera",
+              "encabezado": "Complementos entrepaños",
+              "nombre": "Complementos de Madera para Entrepaños",
+              "descripcion": "Complementos de Madera para Entrepaños: Estos complementos están fabricados con paneles de madera de alta calidad y resistencia. Son ideales para entornos donde se busca una apariencia estética cálida y natural, como tiendas minoristas, exhibiciones comerciales o almacenes de productos de lujo. Los entrepaños de madera ofrecen una superficie sólida y estable para el almacenamiento de una variedad de productos.",
+              "imagen": "images/Complementos/complemento entrepaño en madera/imagen principal entrepaño de madera.PNG"
+            },
+            {
+              "id": "Entrepaños_tipo_malla",
+              "titulo": "Entrepaños tipo malla",
+              "encabezado": "Complementos entrepaños",
+              "nombre": "Complementos de Malla para Entrepaños",
+              "descripcion": "Complementos de Malla para Entrepaños: Estos complementos están fabricados con paneles de malla metálica, lo que proporciona una superficie abierta que permite una excelente visibilidad y circulación de aire. Son ideales para entornos donde se necesita una ventilación óptima o para almacenar productos que requieren una inspección visual constante, como componentes electrónicos, productos farmacéuticos o alimentos. Los entrepaños de malla ofrecen una solución versátil y adaptable para una variedad de aplicaciones de almacenamiento.",
+              "imagen": "images/Complementos/complementos entrepaños en malla/imagen principal entrepaños malla.PNG"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "proyectos": {
+    "Hospital-pitalito": {
+      "titulo": "Hospital pitalito",
+      "imagenes": [
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen1.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen2.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen3.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen4.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen5.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen6.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen7.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen8.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen9.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen10.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen11.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen12.jpg",
+        "images/Estanteria-super-pesada/proyectos/1_hospital_de_pitalito/imagen13.jpg"
+      ]
+    },
+    "World-Cargo-Group": {
+      "titulo": "World Cargo Group",
+      "imagenes": [
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen1.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen2.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen3.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen4.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen5.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen6.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen7.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen8.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen9.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen10.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen11.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen12.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen13.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen14.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen15.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen16.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen17.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen18.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen19.jpg",
+        "images/Estanteria-super-pesada/proyectos/2_world_cargo_group/imagen20.jpg"
+      ]
+    },
+    "Snr": {
+      "titulo": "Snr",
+      "imagenes": [
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen1.png",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen2.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen3.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen4.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen5.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen6.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen7.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen8.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen9.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen10.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen11.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen12.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen13.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen14.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen15.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen16.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen17.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen18.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen19.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen20.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen21.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen22.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen23.jpg",
+        "images/Estanteria-super-pesada/proyectos/3_snr/imagen24.jpg"
+      ]
+    },
+    "Informatica-Documental": {
+      "titulo": "Informatica Documental",
+      "imagenes": [
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen1.png",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen2.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen3.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen4.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen5.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen6.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen7.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen8.jpg",
+        "images/Estanteria-super-pesada/proyectos/4_informatica_documental/imagen9.jpg"
+      ]
+    },
+    "Business-People-Unlimited": {
+      "titulo": "Business People Unlimited",
+      "imagenes": [
+        "images/estanteria-pesada/proyectos/bpu/imagen1.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen2.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen3.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen4.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen5.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen6.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen7.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen8.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen9.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen10.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen11.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen12.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen13.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen14.jpg",
+        "images/estanteria-pesada/proyectos/bpu/imagen15.png"
+      ]
+    },
+    "Consolidacion-Territorial": {
+      "titulo": "Consolidacion Territorial",
+      "imagenes": [
+        "images/estanteria-pesada/proyectos/consolidacion-territorial/imagen1.png"
+      ]
+    },
+    "Ecopetrol": {
+      "titulo": "Ecopetrol",
+      "imagenes": [
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen1.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen2.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen3.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen4.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen5.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen6.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen7.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen8.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen9.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen10.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen11.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen12.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen13.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen14.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen15.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen16.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen17.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen18.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen19.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen20.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen21.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen22.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen23.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen24.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen25.jpg",
+        "images/estanteria-pesada/proyectos/ecopetrol/imagen26.png"
+      ]
+    },
+    "Business-People-Unlimited2": {
+      "titulo": "Business People Unlimited",
+      "imagenes": [
+        "images/Estanteria-semipesada/proyectos/bpu/imagen1.png",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen2.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen3.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen4.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen5.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen6.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen7.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen8.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen9.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen10.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen11.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen12.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen13.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen14.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen15.jpg",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen16.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen17.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen18.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen19.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen20.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen21.JPG",
+        "images/Estanteria-semipesada/proyectos/bpu/imagen22.JPG"
+      ]
+    },
+    "Electrohuila": {
+      "titulo": "Electrohuila",
+      "imagenes": [
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen1.png",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen2.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen3.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen4.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen5.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen6.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen7.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen8.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen9.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen10.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen11.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen12.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen13.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen14.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen15.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen16.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen17.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen18.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen19.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen20.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen21.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen22.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen23.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen24.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen25.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen26.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen27.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen28.JPG",
+        "images/Estanteria-semipesada/proyectos/electrohuila/imagen29.JPG"
+      ]
+    },
+    "Panamericana": {
+      "titulo": "Panamericana",
+      "imagenes": [
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen1.png",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen2.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen3.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen4.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen5.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen6.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen7.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen8.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen9.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen10.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen11.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen12.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen13.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen14.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen15.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen16.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen17.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen18.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen19.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen20.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen21.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen22.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen23.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen24.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen25.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen26.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen27.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen28.JPG",
+        "images/Estanteria-semipesada/proyectos/panamericana/imagen29.JPG"
+      ]
+    },
+    "Sanidad": {
+      "titulo": "Sanidad",
+      "imagenes": [
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image1.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image2.png",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image3.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image5.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image6.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image7.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image8.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image9.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image10.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image11.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image12.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image13.JPG",
+        "images/Estanteria-bibliofijos/proyectos/dir-sanidad/image14.JPG"
+      ]
+    },
+    "convoy": {
+      "titulo": "convoy",
+      "imagenes": [
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen1.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen2.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen3.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen4.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen5.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen6.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen7.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen8.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen9.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen10.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen11.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen12.png",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen13.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen14.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen15.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen16.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen17.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen18.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen19.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen20.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen21.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen22.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen23.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen24.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen25.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen26.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen27.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen28.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen29.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen30.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen31.JPG",
+        "images/Estanteria-bibliofijos/proyectos/autos-convoy/Imagen32.JPG"
+      ]
+    },
+    "invima": {
+      "titulo": "invima",
+      "imagenes": [
+        "images/Liviana-eco/proyectos/invima/image1.JPG",
+        "images/Liviana-eco/proyectos/invima/image2.JPG",
+        "images/Liviana-eco/proyectos/invima/image3.JPG",
+        "images/Liviana-eco/proyectos/invima/image4.JPG",
+        "images/Liviana-eco/proyectos/invima/image5.JPG"
+      ]
+    },
+    "Doc-Inteligentes": {
+      "titulo": "Documentos Inteligentes",
+      "imagenes": [
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen1.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen2.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen3.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen4.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen5.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen6.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen7.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen8.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen9.jpg",
+        "images/Mazanine/Proyectos/documentos-inteligentes/imagen10.jpg"
+      ]
+    },
+    "mountain-food": {
+      "titulo": "mountain food",
+      "imagenes": [
+        "images/Mazanine/Proyectos/mountain-food/imagen1.jpg",
+        "images/Mazanine/Proyectos/mountain-food/imagen2.png",
+        "images/Mazanine/Proyectos/mountain-food/imagen3.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen4.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen5.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen6.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen7.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen8.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen9.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen10.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen11.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen12.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen13.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen14.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen15.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen16.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen17.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen18.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen19.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen20.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen21.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen22.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen23.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen24.jpg",
+        "images/Mazanine/Proyectos/mountain-food/imagen25.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen26.JPG",
+        "images/Mazanine/Proyectos/mountain-food/imagen27.JPG"
+      ]
+    },
+    "JAPON-KOREA": {
+      "titulo": "JAPON KOREA",
+      "imagenes": [
+        "images/Mazanine/Proyectos/japon-korea/imagen1.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen2.png",
+        "images/Mazanine/Proyectos/japon-korea/imagen3.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen4.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen5.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen6.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen7.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen8.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen9.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen10.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen11.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen12.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen13.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen14.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen15.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen16.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen17.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen18.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen19.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen20.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen21.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen22.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen23.JPG",
+        "images/Mazanine/Proyectos/japon-korea/imagen24.JPG"
+      ]
+    },
+    "cantiliver": {
+      "titulo": "ElectroHuila",
+      "imagenes": [
+        "images/cantiliver/proyectos/Cantiliver/imagen1.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen2.JPG",
+        "images/cantiliver/proyectos/Cantiliver/imagen3.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen5.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen6.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen7.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen8.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen9.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen10.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen11.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen12.jpg",
+        "images/cantiliver/proyectos/Cantiliver/imagen13.jpg"
+      ]
+    }
+  }
+}
