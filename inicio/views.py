@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .contenido import cargar_json
 from django.core.mail import send_mail
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -12,7 +13,7 @@ from email.mime.multipart import MIMEMultipart
 
 # Create your views here.
 def cargarInicio(request):
-    return render(request, 'inicio.html')
+    return render(request, 'inicio.html', {'pagina': cargar_json('inicio')})
 
 def enviar_correo(request):
     if request.method == "POST":

@@ -1,14 +1,15 @@
+{% load static enlaces %}
 <!doctype html>
-<html lang="en" data-bs-theme="auto">
+<html lang="es" data-bs-theme="auto">
   <head>
     <script src="../static/assets/js/color-modes.js"></script>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
+    <meta name="description" content="{% block descripcion %}{{ sitio.marca.descripcion }}{% endblock %}">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Hugo 0.122.0">
-    <title>Estancol</title>
+    <title>{% block titulo %}{{ sitio.marca.nombre }}{% endblock %}</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
@@ -248,145 +249,52 @@
 
     <!-- start TOP BAR -->
     <header class="fixed-top ">
-      <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="Thirteenth navbar example">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="{{ sitio.marca.nombre }}">
         <div class="container-fluid">
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="{{ sitio.interfaz.menu }}">
             <span class="navbar-toggler-icon"></span>
           </button>
 
           <div class="collapse navbar-collapse d-lg-flex" id="navbarsExample11">
-            <a class="navbar-brand col-lg-1 me-0 link-zoom" href="/"> <!-- Centrado -->
-              <img src="../static/images/Logo-ESTANCOL-100X24.png" alt="Nombre de la imagen">
+            <a class="navbar-brand col-lg-1 me-0 link-zoom" href="{% url 'inicio' %}">
+              <img src="{% static sitio.marca.logo %}" alt="{{ sitio.marca.alt }}">
             </a>
 
             <ul class="navbar-nav col-lg-7 justify-content-lg-center">
-              <li class="nav-item li-zoom">
-                <a class="nav-link"  href="/">Inicio</a>
-              </li>
-              <li class="nav-item li-zoom">
-                <a class="nav-link" href="/nosotros">Nosotros</a>
-              </li>
-              <!-- Menu de servicios 
-              <li class="nav-item">
-                <a class="nav-link" href="/servicios">Servicios</a>
-              </li> -->
-              <li class="nav-item li-zoom"> 
-                <a class="nav-link" href="{% url 'productos' %}">Productos</a>
-              </li>           
+              {% for item in sitio.menu %}
+              {% if item.catalogo %}
               <li class="nav-item dropdown li-zoom">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Catalogo 
+                    {{ item.texto }} 
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <li><a class="dropdown-item" href="#">Estanterias &raquo;</a>
+                    {% for cat in menu_catalogo %}
+                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ cat.uid }}">{{ cat.titulo }} &raquo;</a>
                         <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Estanteria liviana &raquo;</a>
+                            {% for e in cat.elementos %}
+                            {% if e.subcategoria %}
+                            <li><a class="dropdown-item" href="#" data-submenu>{{ e.subcategoria }} &raquo;</a>
                                 <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Liviana_eco">Liviana eco</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Liviana_standard">Liviana standard</a></li>
+                                    {% for p in e.productos %}
+                                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ p.id }}">{{ p.titulo }}</a></li>
+                                    {% endfor %}
                                 </ul>
                             </li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_bibliofijos">Estanteria bibliofijos</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_semipesada">Estanteria semipesada</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_pesada">Estanteria pesada</a></li>
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_superpesada">Estanteria super pesada</a></li>
+                            {% else %}
+                            <li><a class="dropdown-item" href="{% url 'productos' %}#{{ e.producto.id }}">{{ e.producto.titulo }}</a></li>
+                            {% endif %}
+                            {% endfor %}
                         </ul>
                     </li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_mezanine">Mezanine</a></li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_cantilever">Cantilever</a></li>
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estanteria_superpesada">Complementos de estanterias &raquo;</a>
-                        <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Complementos entrepisos &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_troquelado">Entrepiso troquelado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_ranurado">Entrepiso ranurado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepiso_malla">Entrepiso malla</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Complementos entrepaños &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_galvanizado">Entrepaños tipo galvanizado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_madera">Entrepaños tipo madera</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Entrepaños_tipo_malla">Entrepaños tipo malla</a></li>
-                                </ul>
-                            </li>                            
-                        </ul>
-                    </li>
-                    
-                    <!--
-                    <li><a class="dropdown-item" href="#">Mobiliario &raquo;</a>
-                        <ul class="submenu dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Estaciones de trabajo &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_california">Estacion tipo california</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_vertix">Estacion tipo vertix</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_boomerang">Estacion tipo boomerang</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_linear">Estacion tipo linear</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Estacion_tipo_póli">Estacion tipo póli</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Mesas de juntas &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_circular">Mesa tipo circular</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_elipticas">Mesa tipo elipticas</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_rectas">Mesa tipo rectas</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Mesa_tipo_irregulares">Mesa tipo irregulares</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Oficina gerencial &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_dynamo">Gerencial tipo dynamo</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_imperial">Gerencial tipo imperial</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_block">Gerencial tipo block</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_stylus">Gerencial tipo stylus</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_tipo_dynamix">Gerencial tipo dynamix</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gerencial_otros_tipos">Gerencial otros tipos</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Recepciones &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_tipo_morp8">Recepcion tipo morp8</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_circular">Recepcion circular</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Recepcion_otros_tipos">Recepcion otros tipos</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Complementos de mobiliarios &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivadores">Archivadores</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Apoyos">Apoyos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Muebles_compactos">Muebles compactos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Gabinetes_aereos">Gabinetes aereos</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Lockers">Lockers</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Muebles en formica &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Apoyos_y_bases">Apoyos y bases</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Archivo movil &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_manual">Archivo tipo manual</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_mecanico">Archivo tipo mecanico</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Archivo_tipo_especial">Archivo tipo especial</a></li>
-                                </ul>
-                            </li>
-                            <li><a class="dropdown-item" href="#">Divisiones modulares &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Divisiones_y_puertas_en_vidrios">Divisiones y puertas en vidrios</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Vidrio_templado">Vidrio templado</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#Vidrio_proyectante">Vidrio proyectante</a></li>
-                                </ul>
-                            </li>
-                        </ul>
-                    </li>
-                    -->
+                    {% endfor %}
                 </ul>
               </li>
-
+              {% else %}
               <li class="nav-item li-zoom">
-                <a class="nav-link" href="/contactenos">Contactenos</a>
+                <a class="nav-link" href="{{ item.enlace|enlace }}">{{ item.texto }}</a>
               </li>
+              {% endif %}
+              {% endfor %}
               <!-- Menu de un solo nivel 
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">  More items  </a>
@@ -463,56 +371,40 @@
     {% block content %}
     {% endblock %}
 
-    <!-- start FOOTER 2-->
+    <!-- start FOOTER 2 (textos y enlaces desde inicio/data/sitio.json) -->
     <div class="container">
-      
       <footer class="py-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top"></div>
         <div class="row">
-          <div class="col-6 col-md-4 mb-3">
-            
-            <h5>Excelencia en Innovación y Logística: Más de 20 años liderando la fabricación de Racks Industriales y Mobiliario de élite. Descubra la diferencia en Estancol.</h5>
-            <!--   
-            <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
-            </ul>
-            --> 
+          <div class="col-12 col-md-4 mb-3">
+            <h5>{{ sitio.pie.descripcion }}</h5>
           </div>
-
           <div class="col-6 col-md-4 mb-3">
-            <h5>Te puede interesar </h5>
+            <h5>{{ sitio.pie.enlaces_titulo }}</h5>
             <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="/" class="nav-link p-0 text-body-secondary">Inicio</a></li>
-              <li class="nav-item mb-2"><a href="/nosotros" class="nav-link p-0 text-body-secondary">Nosotros</a></li>
-              <li class="nav-item mb-2"><a href="/productos" class="nav-link p-0 text-body-secondary">Productos</a></li>
-              <li class="nav-item mb-2"><a href="/contactenos" class="nav-link p-0 text-body-secondary">contactenos</a></li>
+              {% for e in sitio.pie.enlaces %}
+              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}" class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
+              {% endfor %}
             </ul>
           </div>
-
           <div class="col-6 col-md-4 mb-4">
-            <h5>Contáctanos</h5>
+            <h5>{{ sitio.pie.contacto_titulo }}</h5>
             <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">www.estanterias.co</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">proyectos@estanteriasdecolombia.com</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">gerencia@estanteríasdecolombia.com</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">(57) 741 24 06</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">(+57) 320 25 45 789</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Carrera 69ª No 31-83 Sur  Br. Carvajal</a></li>
+              {% for e in sitio.pie.contacto %}
+              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}"{% if e.enlace|externo %} target="_blank" rel="noopener"{% endif %} class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
+              {% endfor %}
             </ul>
-          </div>         
+          </div>
         </div>
-
         <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
-          <p>&copy; 2024 Estancol, SAS. Todos los derechos reservados.</p>
+          <p>&copy; {% now "Y" %} {{ sitio.pie.derechos }}</p>
+          {% if sitio.pie.redes %}
           <ul class="list-unstyled d-flex">
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#twitter"/></svg></a></li>
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#instagram"/></svg></a></li>
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#facebook"/></svg></a></li>
+            {% for r in sitio.pie.redes %}
+            <li class="ms-3"><a class="link-body-emphasis" href="{{ r.enlace|enlace }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}"><i class="fa fa-{{ r.icono }} fa-lg"></i></a></li>
+            {% endfor %}
           </ul>
+          {% endif %}
         </div>
       </footer>
     </div>
@@ -532,17 +424,17 @@
         </div>
         <div class="wcs_popup_header">
           <span class="fa fa-whatsapp"></span>
-          <strong>Estancol - Servicio al cliente</strong>
-          <div class="wcs_popup_header_description">¿Necesidad de ayuda? Chatea con nosotros en Whatsapp</div>
+          <strong>{{ sitio.whatsapp.titulo }}</strong>
+          <div class="wcs_popup_header_description">{{ sitio.whatsapp.descripcion }}</div>
           </div>  
           <div class="wcs_popup_input" 
-                data-number="573232235789"
-                data-availability='{ "monday":"07:00-22:30", "tuesday":"07:00-22:30", "wednesday":"07:7030-22:30", "thursday":"07:00-22:30", "friday":"07:00-22:30", "saturday":"09:00-18:30", "sunday":"09:00-22:30" }'>
-                <input type="text" placeholder="Escribir aqui tu pregunta!" style="background-color: white;"/>
+                data-number="{{ sitio.whatsapp.numero }}"
+                data-availability='{{ sitio.whatsapp.disponibilidad|a_json }}'>
+                <input type="text" placeholder="{{ sitio.whatsapp.placeholder }}" style="background-color: white;"/>
                 <i class="fa fa-play"></i>
           </div>
           <div class="wcs_popup_avatar">
-            <img src="https://avatars.githubusercontent.com/janl?s=180" alt="">
+            <img src="{{ sitio.whatsapp.avatar }}" alt="">
           </div>
       </div>
     </div>

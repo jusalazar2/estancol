@@ -1,0 +1,30 @@
+{# Formulario de cotización. Textos y campos vienen del JSON (variable `formulario`). #}
+<form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
+  {% csrf_token %}
+  <h3 class="h5 fw-bold mb-1">{{ formulario.titulo }}</h3>
+  {% for seccion in formulario.secciones %}
+  <h4 class="seccion-form h6 fw-bold">{{ seccion.titulo }}</h4>
+  <div class="row g-3">
+    {% for c in seccion.campos %}
+    <div class="col-12 {% if c.ancho != '12' %}col-md-{{ c.ancho }}{% endif %}">
+      <label for="{{ c.nombre }}" class="form-label">{{ c.etiqueta }}</label>
+      {% if c.tipo == 'select' %}
+      <select class="form-select" id="{{ c.nombre }}" name="{{ c.nombre }}"{% if c.requerido %} required{% endif %}>
+        {% for o in c.opciones %}
+        <option value="{{ o.valor }}"{% if c.valor and o.valor == c.valor %} selected{% endif %}>{{ o.texto }}</option>
+        {% endfor %}
+      </select>
+      {% elif c.tipo == 'textarea' %}
+      <textarea class="form-control" id="{{ c.nombre }}" name="{{ c.nombre }}" rows="4"
+        placeholder="{{ c.placeholder }}"{% if c.requerido %} required{% endif %}></textarea>
+      {% else %}
+      <input type="{{ c.tipo }}" class="form-control" id="{{ c.nombre }}" name="{{ c.nombre }}"
+        placeholder="{{ c.placeholder }}"{% if c.requerido %} required{% endif %}>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <hr class="my-4">
+  <button class="w-100 btn btn-estancol btn-lg" type="submit">{{ formulario.boton }}</button>
+</form>
