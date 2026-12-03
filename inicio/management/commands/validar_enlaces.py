@@ -138,7 +138,7 @@ class Command(BaseCommand):
         errores, avisos = [], []
         logging.getLogger("estancol.contenido").setLevel(logging.CRITICAL)  # el informe ya los muestra
 
-        for archivo in ("sitio", "inicio"):
+        for archivo in ("sitio", "inicio", "nosotros"):
             for donde, valor, msg in revisar_json(archivo):
                 errores.append((f"{archivo}.json", "json", valor, f"{donde}: {msg}", ""))
 

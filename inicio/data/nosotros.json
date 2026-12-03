@@ -1,0 +1,70 @@
+{
+  "_ayuda": [
+    "Contenido de la página Nosotros. Guarde este archivo como JSON UTF-8; el sitio lo relee automáticamente al cambiar.",
+    "Los enlaces usan los mismos prefijos que inicio.json: pagina:, producto:, categoria:, ancla:, https://, mailto:, tel:, whatsapp: y mapa:.",
+    "Las imágenes son rutas relativas a los archivos estáticos de Django; los textos alternativos también se pueden editar aquí."
+  ],
+  "seo": {
+    "titulo": "Nosotros | Estancol",
+    "descripcion": "Conoce a Estancol, empresa colombiana especializada en soluciones de almacenamiento y mobiliario."
+  },
+  "portada": {
+    "etiqueta": "HECHO EN COLOMBIA · DISEÑADO PARA DURAR",
+    "titulo": "Espacios que trabajan mejor para ti.",
+    "descripcion": "Diseñamos, fabricamos e instalamos soluciones de almacenamiento y mobiliario que se adaptan a las necesidades de cada negocio.",
+    "imagen": "images/header-estanterias.jpg",
+    "imagen_alt": "Estanterías industriales en una bodega",
+    "boton": {"texto": "Conoce nuestras soluciones", "enlace": "pagina:productos"},
+    "boton_secundario": {"texto": "Hablemos de tu proyecto", "enlace": "pagina:contactenos"}
+  },
+  "presentacion": {
+    "etiqueta": "QUIÉNES SOMOS",
+    "titulo": "Ideas que se convierten en espacios más eficientes.",
+    "parrafos": [
+      "Somos una empresa metalmecánica colombiana especializada en la fabricación e instalación de estanterías metálicas industriales y mobiliario para oficina.",
+      "Acompañamos a nuestros clientes con soluciones técnicas que optimizan el espacio y facilitan las operaciones de almacenamiento, distribución y manipulación de productos.",
+      "Combinamos desarrollos propios, tecnología y un equipo multidisciplinario comprometido con la calidad y la satisfacción de nuestros clientes."
+    ],
+    "imagen": "images/Imagen-5.jpg",
+    "imagen_alt": "Instalación de estanterías industriales en una bodega",
+    "destacado": "Tecnología y talento humano al servicio de cada proyecto."
+  },
+  "proposito": {
+    "etiqueta": "LO QUE NOS MUEVE",
+    "titulo": "Un propósito compartido, una mirada al futuro.",
+    "mision": {
+      "titulo": "Nuestra misión",
+      "texto": "Brindar soluciones y asesoría a nuestros clientes para optimizar sus necesidades de almacenamiento, mobiliario y otros proyectos, con eficiencia y altos estándares de calidad."
+    },
+    "vision": {
+      "titulo": "Nuestra visión",
+      "texto": "Continuar siendo reconocidos como una excelente opción en sistemas de almacenamiento y mobiliario, desarrollando soluciones para el mercado con calidad, servicio y cumplimiento."
+    }
+  },
+  "tecnologia": {
+    "etiqueta": "TECNOLOGÍA Y PRECISIÓN",
+    "titulo": "Una mejor solución comienza en cada detalle.",
+    "descripcion": "Nuestros procesos productivos buscan optimizar los tiempos de respuesta y cumplir oportunamente con cada entrega. Usamos maquinaria CNC en las etapas de corte, punzonado y plegado para lograr precisión en nuestras piezas y productos.",
+    "detalle": "También fabricamos perfiles para estantería pesada sin empalmes, en medidas de 10 y 12 metros.",
+    "imagen": "images/modulo4/4-modulo4-imagen1.jpeg",
+    "imagen_alt": "Sistema de estantería industrial instalado en una bodega"
+  },
+  "calidad": {
+    "etiqueta": "NUESTRO COMPROMISO",
+    "titulo": "Calidad que acompaña cada proyecto.",
+    "descripcion": "Contamos con certificaciones para el diseño, fabricación y comercialización de mobiliario para oficina y estantería industrial.",
+    "imagen": "images/iso2.jpg",
+    "imagen_alt": "Bureau Veritas Certification: ISO 9001:2015, ISO 14001:2015 e ISO 45001:2018",
+    "certificaciones": [
+      {"nombre": "ISO 9001", "descripcion": "Gestión de calidad"},
+      {"nombre": "ISO 14001", "descripcion": "Gestión ambiental"},
+      {"nombre": "ISO 45001", "descripcion": "Seguridad y salud en el trabajo"}
+    ]
+  },
+  "contacto": {
+    "etiqueta": "CONSTRUYAMOS JUNTOS",
+    "titulo": "Tu próximo proyecto empieza con una conversación.",
+    "descripcion": "Cuéntanos qué necesita tu espacio y encontremos una solución a tu medida.",
+    "boton": {"texto": "Contáctanos", "enlace": "pagina:contactenos"}
+  }
+}
