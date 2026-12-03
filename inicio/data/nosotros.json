@@ -53,6 +53,8 @@
     "etiqueta": "NUESTRO COMPROMISO",
     "titulo": "Calidad que acompaña cada proyecto.",
     "descripcion": "Contamos con certificaciones para el diseño, fabricación y comercialización de mobiliario para oficina y estantería industrial.",
+    "imagen": "images/iso2.jpg",
+    "imagen_alt": "Bureau Veritas Certification: ISO 9001:2015, ISO 14001:2015 e ISO 45001:2018",
     "certificaciones": [
       {"nombre": "ISO 9001", "descripcion": "Gestión de calidad"},
       {"nombre": "ISO 14001", "descripcion": "Gestión ambiental"},

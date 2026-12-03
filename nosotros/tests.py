@@ -22,7 +22,10 @@ class NosotrosTests(SimpleTestCase):
         self.assertContains(respuesta, datos['proposito']['mision']['texto'])
         self.assertContains(respuesta, datos['proposito']['vision']['texto'])
         self.assertContains(respuesta, datos['tecnologia']['descripcion'])
-        self.assertContains(respuesta, datos['calidad']['certificaciones'][0]['nombre'])
+        for certificacion in datos['calidad']['certificaciones']:
+            self.assertContains(respuesta, certificacion['nombre'])
+        self.assertContains(respuesta, '/static/' + datos['calidad']['imagen'])
+        self.assertContains(respuesta, datos['calidad']['imagen_alt'])
         self.assertContains(respuesta, reverse('productos'))
         self.assertContains(respuesta, reverse('contactenos'))
         self.assertContains(respuesta, '/static/css/nosotros-moderno.css')
@@ -50,7 +53,7 @@ class NosotrosTests(SimpleTestCase):
 
     def test_imagenes_y_enlaces_del_json_existen(self):
         datos = contenido.cargar_json('nosotros')
-        for seccion in ('portada', 'presentacion', 'tecnologia'):
+        for seccion in ('portada', 'presentacion', 'tecnologia', 'calidad'):
             self.assertTrue(finders.find(datos[seccion]['imagen']), datos[seccion]['imagen'])
         for boton in (datos['portada']['boton'], datos['portada']['boton_secundario'], datos['contacto']['boton']):
             self.assertIsNone(contenido.resolver_enlace(boton['enlace'])[1])

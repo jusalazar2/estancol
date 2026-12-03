@@ -42,6 +42,8 @@
 .nosotros-technology__image img { height: 440px; }
 .nosotros-technology__detail { border-left: 3px solid #16834a; padding-left: 1.2rem; color: var(--n-ink) !important; font-weight: 650; }
 .nosotros-quality { background: #f7f9f6; }
+.nosotros-quality__seal { display: flex; justify-content: center; align-items: center; width: fit-content; max-width: 100%; margin: 0 auto 2rem; padding: 1rem; background: #fff; border: 1px solid #e2eae3; border-radius: .65rem; }
+.nosotros-quality__seal img { display: block; width: min(100%, 434px); height: auto; }
 .nosotros-certifications { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .nosotros-certification { padding: 1.8rem; background: white; border: 1px solid #e2eae3; border-radius: .55rem; }
 .nosotros-certification strong, .nosotros-certification span { display: block; }
@@ -65,6 +67,7 @@
 }
 [data-bs-theme="dark"] .nosotros-purpose { background: var(--n-paper); }
 [data-bs-theme="dark"] .nosotros-quality { background: #21272a; }
+[data-bs-theme="dark"] .nosotros-quality__seal { border-color: #68766f; }
 [data-bs-theme="dark"] .nosotros-card,
 [data-bs-theme="dark"] .nosotros-certification { background: #191f22; border-color: #384540; }
 [data-bs-theme="dark"] .nosotros-card--accent { background: #203c30; border-color: #355947; }

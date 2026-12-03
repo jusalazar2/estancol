@@ -83,6 +83,9 @@
         <h2 id="nosotros-calidad-titulo">{{ pagina.calidad.titulo }}</h2>
         <p>{{ pagina.calidad.descripcion }}</p>
       </div>
+      <div class="nosotros-quality__seal">
+        <img src="{% static pagina.calidad.imagen %}" alt="{{ pagina.calidad.imagen_alt }}" loading="lazy">
+      </div>
       <div class="nosotros-certifications">
         {% for certificacion in pagina.calidad.certificaciones %}
         <div class="nosotros-certification"><strong>{{ certificacion.nombre }}</strong><span>{{ certificacion.descripcion }}</span></div>
