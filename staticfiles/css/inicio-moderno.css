@@ -167,3 +167,74 @@
 	background-color: #fff; width: 2.2rem; height: .25rem; border: 0; border-radius: 1rem; opacity: .5;
 }
 .inicio-moderno .hero .carousel-indicators .active { opacity: 1; background-color: var(--est-verde); }
+
+/* Inicio: misma identidad verde y superficies del resto del sitio. */
+.inicio-moderno {
+  --home-ink: #132c36;
+  --home-muted: #566b71;
+  --home-surface: #ffffff;
+  --home-soft: #f1f7f4;
+  --home-line: #dce7e5;
+  --home-green: #087542;
+  --home-shadow: 0 14px 45px rgba(13, 42, 34, .07);
+  background: var(--home-surface);
+  color: var(--home-ink);
+}
+[data-bs-theme="dark"] .inicio-moderno {
+  --home-ink: #e8f3ef;
+  --home-muted: #adbfba;
+  --home-surface: #142622;
+  --home-soft: #10211e;
+  --home-line: #36514a;
+  --home-green: #72d5a0;
+  --home-shadow: 0 14px 45px rgba(0, 0, 0, .18);
+}
+.inicio-moderno .hero .carousel-item { height: auto; min-height: clamp(36rem, 70vh, 48rem); }
+.inicio-moderno .hero-overlay { background: linear-gradient(90deg, rgba(10, 18, 22, .91) 0%, rgba(10, 18, 22, .78) 34%, rgba(10, 18, 22, .25) 68%, rgba(10, 18, 22, .08) 100%); }
+.inicio-moderno .hero-contenido { min-height: inherit; padding-top: 5rem; padding-bottom: 8rem; }
+.inicio-moderno .hero-copy { max-width: 46rem; }
+.inicio-moderno .hero-eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.3rem; color: #a4e7b7; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.inicio-moderno .hero-eyebrow span { width: 2rem; height: 2px; background: currentColor; }
+.inicio-moderno .hero-contenido h1 { max-width: 15ch; font-size: clamp(2.6rem, 5.5vw, 4.5rem); line-height: 1.07; letter-spacing: -.045em; font-weight: 750; }
+.inicio-moderno .hero-contenido h1::after { display: none; }
+.inicio-moderno .hero-description { max-width: 43rem; color: #d1e2dd; opacity: 1; line-height: 1.7; }
+.inicio-moderno .btn-estancol { display: inline-flex; align-items: center; gap: 1.5rem; border: 1px solid #a4e7b7; border-radius: .6rem; background: #a4e7b7; color: #123b2b; padding: .85rem 1.2rem; font-size: 1rem; font-weight: 750; }
+.inicio-moderno .btn-estancol:hover, .inicio-moderno .btn-estancol:focus { background: #c2f2d0; border-color: #c2f2d0; color: #123b2b; }
+.inicio-moderno .seccion-acerca .btn-estancol { color: #fff; background: #087542; border-color: #087542; }
+.inicio-moderno .seccion-acerca .btn-estancol:hover { background: #075e36; }
+.inicio-moderno .btn-estancol-borde { border: 1px solid var(--home-green); border-radius: .6rem; color: var(--home-green); padding: .75rem 1.1rem; }
+.inicio-moderno .btn-estancol-borde:hover { background: var(--home-green); color: var(--home-surface); }
+.inicio-moderno .hero .carousel-indicators { margin-bottom: 4.5rem; }
+.inicio-moderno .hero .carousel-indicators .active { background-color: #a4e7b7; }
+.inicio-moderno .cifras { margin-top: -3.1rem; }
+.inicio-moderno .cifras .cifra { background: var(--home-surface); border: 1px solid var(--home-line); border-radius: 1rem; box-shadow: var(--home-shadow); }
+.inicio-moderno .cifras .valor { color: var(--home-green); }
+.inicio-moderno .cifras .texto { color: var(--home-muted); }
+.inicio-moderno .seccion { padding: clamp(4rem, 7vw, 6.5rem) 0; scroll-margin-top: 6rem; }
+.inicio-moderno .seccion-alt, .inicio-moderno .seccion-contacto { background: var(--home-soft); }
+.inicio-moderno .seccion-titulo { color: var(--home-ink); font-weight: 750; letter-spacing: -.04em; }
+.inicio-moderno .seccion-titulo::after { width: 2.5rem; height: .2rem; background: var(--home-green); }
+.inicio-moderno .seccion-titulo span, .inicio-moderno .destacado h2 span, .inicio-moderno .lead { color: var(--home-muted); }
+.inicio-moderno .lead { line-height: 1.7; font-size: 1.05rem; }
+.inicio-moderno .marco-media, .inicio-moderno .destacado-img { border-radius: 1rem; box-shadow: var(--home-shadow); }
+.inicio-moderno .tarjeta-servicio, .inicio-moderno .tarjeta-proyecto, .inicio-moderno .panel, .inicio-moderno .logo-cliente { border: 1px solid var(--home-line); border-radius: 1rem; background: var(--home-surface); box-shadow: var(--home-shadow); }
+.inicio-moderno .tarjeta-servicio .card-body { padding: 1.35rem; color: var(--home-ink); }
+.inicio-moderno .texto-clamp, .inicio-moderno .tarjeta-proyecto .producto { color: var(--home-muted); }
+.inicio-moderno .btn-leer-mas { color: var(--home-green); }
+.inicio-moderno .tarjeta-producto { border-radius: 1rem; box-shadow: var(--home-shadow); }
+.inicio-moderno .tarjeta-producto::before { background: linear-gradient(180deg, transparent 25%, rgba(7, 38, 32, .94) 100%); }
+.inicio-moderno .tarjeta-producto:hover::before { background: linear-gradient(180deg, rgba(7, 55, 39, .12), rgba(7, 38, 32, .96)); }
+.inicio-moderno .tarjeta-proyecto { color: var(--home-ink); }
+.inicio-moderno .logo-cliente { background: #fff; }
+.inicio-moderno .panel { padding: clamp(1.35rem, 3vw, 2.75rem); }
+.inicio-moderno .lista-horarios .list-group-item { border-color: var(--home-line); color: var(--home-ink); }
+.inicio-moderno .lista-horarios h3 { color: var(--home-green) !important; }
+.inicio-moderno :is(a, button):focus-visible { outline: 3px solid #51b980; outline-offset: 3px; }
+@media (max-width: 767.98px) {
+  .inicio-moderno .hero .carousel-item { min-height: 0; }
+  .inicio-moderno .hero-contenido { min-height: 33rem; padding: 3.5rem 2.25rem 7rem; }
+  .inicio-moderno .hero-overlay { background: linear-gradient(90deg, rgba(10, 18, 22, .88) 0%, rgba(10, 18, 22, .72) 56%, rgba(10, 18, 22, .5) 100%); }
+  .inicio-moderno .hero-description { font-size: .96rem; line-height: 1.6; }
+  .inicio-moderno .hero .carousel-indicators { margin-bottom: 4rem; }
+  .inicio-moderno .seccion { padding: 3.5rem 0; }
+}
