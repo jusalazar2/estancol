@@ -1,0 +1,24 @@
+{% load static enlaces %}
+<footer class="est-footer">
+  <div class="container est-footer__inner">
+    <div class="est-footer__grid">
+      <div class="est-footer__brand">
+        <a class="est-footer__logo" href="{% url 'inicio' %}"><img src="{% static sitio.marca.logo %}" alt="{{ sitio.marca.alt }}" width="125" height="30"></a>
+        <p>{{ sitio.pie.descripcion }}</p>
+        <a class="est-footer__cta" href="{{ sitio.pie.boton_enlace|enlace }}">{{ sitio.pie.boton_texto }} <span aria-hidden="true">↗</span></a>
+      </div>
+      <nav class="est-footer__column" aria-label="{{ sitio.pie.enlaces_titulo }}">
+        <h2>{{ sitio.pie.enlaces_titulo }}</h2>
+        <ul>{% for e in sitio.pie.enlaces %}<li><a href="{{ e.enlace|enlace }}">{{ e.texto }} <span aria-hidden="true">↗</span></a></li>{% endfor %}</ul>
+      </nav>
+      <div class="est-footer__column est-footer__contact">
+        <h2>{{ sitio.pie.contacto_titulo }}</h2>
+        <ul>{% for e in sitio.pie.contacto %}{% with destino=e.enlace|enlace %}<li>{% if destino != '#' %}<a href="{{ destino }}"{% if e.enlace|externo %} target="_blank" rel="noopener"{% endif %}>{{ e.texto }} <span aria-hidden="true">↗</span></a>{% else %}<span class="est-footer__plain">{{ e.texto }}</span>{% endif %}</li>{% endwith %}{% endfor %}</ul>
+      </div>
+    </div>
+    <div class="est-footer__bottom">
+      <p>&copy; {% now "Y" %} {{ sitio.pie.derechos }}</p>
+      {% if sitio.pie.redes %}<ul class="est-footer__social">{% for r in sitio.pie.redes %}<li><a href="{{ r.enlace|enlace }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}"><i class="fa fa-{{ r.icono }} fa-lg" aria-hidden="true"></i></a></li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+</footer>

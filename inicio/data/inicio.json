@@ -329,6 +329,9 @@
     "titulo": "Solicite su cotización",
     "horarios_titulo": "Horarios de atencion",
     "formulario": {
+      "antetitulo": "Cuéntanos tu idea",
+      "ayuda": "Completa los campos para ayudarnos a entender tu proyecto.",
+      "campos_obligatorios": "Campos obligatorios.",
       "titulo": "Datos de contacto",
       "boton": "Solicitar Cotización",
       "secciones": [

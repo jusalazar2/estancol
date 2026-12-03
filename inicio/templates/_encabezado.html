@@ -1,0 +1,53 @@
+{% load static enlaces %}
+<header class="fixed-top est-header">
+  <nav class="navbar navbar-expand-lg est-nav" aria-label="{{ sitio.marca.nombre }}">
+    <div class="container est-nav__inner">
+      <a class="navbar-brand est-nav__brand" href="{% url 'inicio' %}">
+        <img src="{% static sitio.marca.logo %}" alt="{{ sitio.marca.alt }}" width="100" height="24">
+      </a>
+      <button class="navbar-toggler est-nav__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="{{ sitio.interfaz.menu }}">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse est-nav__content" id="navbarsExample11">
+        <ul class="navbar-nav est-nav__links">
+          {% for item in sitio.menu %}
+          {% if item.catalogo %}
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle est-nav__link" id="navbarDropdown" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">{{ item.texto }}</button>
+            <ul class="dropdown-menu est-nav__menu" aria-labelledby="navbarDropdown">
+              {% for cat in menu_catalogo %}
+              <li class="est-nav__branch">
+                <div class="est-nav__branch-row">
+                  <a class="dropdown-item" href="{% url 'productos' %}#{{ cat.uid }}">{{ cat.titulo }}</a>
+                  <button class="est-nav__expand" type="button" aria-expanded="false" aria-controls="submenu-{{ cat.uid }}" aria-label="{{ sitio.interfaz.ver_catalogo }}: {{ cat.titulo }}"><span aria-hidden="true">›</span></button>
+                </div>
+                <ul class="submenu dropdown-menu" id="submenu-{{ cat.uid }}">
+                  {% for e in cat.elementos %}
+                  {% if e.subcategoria %}
+                  <li class="est-nav__branch">
+                    <div class="est-nav__branch-row">
+                      <span class="dropdown-item est-nav__branch-title">{{ e.subcategoria }}</span>
+                      <button class="est-nav__expand" type="button" aria-expanded="false" aria-controls="submenu-{{ cat.uid }}-{{ forloop.counter }}" aria-label="{{ sitio.interfaz.ver_catalogo }}: {{ e.subcategoria }}"><span aria-hidden="true">›</span></button>
+                    </div>
+                    <ul class="submenu dropdown-menu" id="submenu-{{ cat.uid }}-{{ forloop.counter }}">
+                      {% for p in e.productos %}<li><a class="dropdown-item" href="{% url 'productos' %}#{{ p.id }}">{{ p.titulo }}</a></li>{% endfor %}
+                    </ul>
+                  </li>
+                  {% else %}
+                  <li><a class="dropdown-item" href="{% url 'productos' %}#{{ e.producto.id }}">{{ e.producto.titulo }}</a></li>
+                  {% endif %}
+                  {% endfor %}
+                </ul>
+              </li>
+              {% endfor %}
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link est-nav__link{% if item.enlace == 'pagina:contactenos' %} est-nav__contact{% endif %}" href="{{ item.enlace|enlace }}">{{ item.texto }}</a></li>
+          {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

@@ -5,11 +5,11 @@ Sitio corporativo en español de Estancol para presentar soluciones de estanter�
 
 ## Estructura y recorrido
 - `estancol/urls.py`: rutas `/` (inicio), `/nosotros/`, `/productos/`, `/servicios/`, `/contactenos/`, `/enviar_correo/` y administración `/admin/`.
-- `inicio/templates/base.html`: estructura compartida, menú, pie, selector de tema y widget de WhatsApp. Contextos globales en `inicio/context_processors.py` y `productos/context_processors.py`.
+- `inicio/templates/base.html`, `_encabezado.html` y `_pie.html`: estructura compartida, menú, pie, selector de tema y widget de WhatsApp. Encabezado en `inicio/static/css/encabezado-moderno.css` y `inicio/static/js/encabezado-moderno.js`; pie en `inicio/static/css/pie-moderno.css`. Contextos globales en `inicio/context_processors.py` y `productos/context_processors.py`.
 - `inicio/views.py` y `inicio/templates/inicio.html`: página principal. Contenido editable en `inicio/data/inicio.json`.
 - `nosotros/views.py` y `nosotros/templates/nosotros.html`: página institucional, con estilos en `nosotros/static/css/nosotros-moderno.css` y contenido en `inicio/data/nosotros.json`.
 - `productos/views.py`, `productos/catalogo.py` y `productos/templates/productos.html`: catálogo, menú jerárquico, búsqueda, filtros, fichas, galerías y descargas. Productos, proyectos y descargas en `productos/data/catalogo.json`; textos de interfaz en `inicio/data/productos.json`. Estilos y lógica en `productos/static/css/productos-moderno.css` y `productos/static/js/productos-moderno.js`. Los identificadores de productos y categorías sirven como anclas y deben mantenerse estables.
-- `servicios/`: página de servicios. `contactenos/`: página y vista que recibe solicitudes, envía correo y redirige. El formulario compartido está en `inicio/templates/_formulario.html`.
+- `servicios/`: página de servicios. `contactenos/`: página y vista que recibe solicitudes, envía correo y redirige; contenido en `inicio/data/contacto.json` y estilos en `contactenos/static/css/contacto-moderno.css`. El formulario compartido está en `inicio/templates/_formulario.html` y sus campos y textos se editan en `inicio/data/inicio.json`.
 - `estancol/settings.py`: configuración Django, SQLite (`db.sqlite3`), aplicaciones, archivos estáticos y correo. Las aplicaciones tienen sus propios directorios `static/`; `staticfiles/` es la salida de `collectstatic` y contiene archivos versionados previamente. Editar fuentes, no duplicados generados, salvo que el despliegue lo requiera expresamente.
 
 ## Contenido y enlaces

@@ -1,0 +1,19 @@
+{
+  "_ayuda": [
+    "Contenido de la página Contáctenos. El formulario compartido se edita en inicio.json, dentro de contacto.formulario.",
+    "Los horarios deben actualizarse aquí y en inicio.json cuando cambien. Los datos de contacto del pie se editan en sitio.json."
+  ],
+  "titulo_pagina": "Contáctenos | Estancol",
+  "antetitulo": "Hablemos de tu proyecto",
+  "titulo": "El espacio para tus ideas empieza aquí.",
+  "descripcion": "Cuéntanos qué necesitas y comparte los detalles de tu proyecto para que nuestro equipo pueda asesorarte.",
+  "boton": "Solicitar cotización",
+  "horarios_titulo": "Horarios de atención",
+  "horarios_descripcion": "Estamos disponibles para atender tus consultas.",
+  "horarios": [
+    {"dia": "Lunes a viernes", "horas": "8:00 a. m. – 5:00 p. m."},
+    {"dia": "Sábado", "horas": "8:00 a. m. – 1:00 p. m."}
+  ],
+  "contacto_titulo": "También puedes contactarnos",
+  "contacto_descripcion": "Encuentra nuestros canales y dirección a continuación."
+}

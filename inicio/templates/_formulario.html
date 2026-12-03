@@ -1,30 +1,37 @@
-{# Formulario de cotización. Textos y campos vienen del JSON (variable `formulario`). #}
-<form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
+{% load static %}
+{# El mismo formulario se usa en Inicio y Contáctenos; sus campos vienen de inicio.json. #}
+<link rel="stylesheet" href="{% static 'css/contacto-moderno.css' %}">
+<form class="cotizacion-form" action="{% url 'enviar_correo' %}" method="POST">
   {% csrf_token %}
-  <h3 class="h5 fw-bold mb-1">{{ formulario.titulo }}</h3>
-  {% for seccion in formulario.secciones %}
-  <h4 class="seccion-form h6 fw-bold">{{ seccion.titulo }}</h4>
-  <div class="row g-3">
-    {% for c in seccion.campos %}
-    <div class="col-12 {% if c.ancho != '12' %}col-md-{{ c.ancho }}{% endif %}">
-      <label for="{{ c.nombre }}" class="form-label">{{ c.etiqueta }}</label>
-      {% if c.tipo == 'select' %}
-      <select class="form-select" id="{{ c.nombre }}" name="{{ c.nombre }}"{% if c.requerido %} required{% endif %}>
-        {% for o in c.opciones %}
-        <option value="{{ o.valor }}"{% if c.valor and o.valor == c.valor %} selected{% endif %}>{{ o.texto }}</option>
-        {% endfor %}
-      </select>
-      {% elif c.tipo == 'textarea' %}
-      <textarea class="form-control" id="{{ c.nombre }}" name="{{ c.nombre }}" rows="4"
-        placeholder="{{ c.placeholder }}"{% if c.requerido %} required{% endif %}></textarea>
-      {% else %}
-      <input type="{{ c.tipo }}" class="form-control" id="{{ c.nombre }}" name="{{ c.nombre }}"
-        placeholder="{{ c.placeholder }}"{% if c.requerido %} required{% endif %}>
-      {% endif %}
-    </div>
-    {% endfor %}
+  <div class="cotizacion-form__intro">
+    <span class="cotizacion-form__eyebrow">{{ formulario.antetitulo }}</span>
+    <h2 class="cotizacion-form__title">{{ formulario.titulo }}</h2>
+    <p>{{ formulario.ayuda }} <span aria-hidden="true">*</span> {{ formulario.campos_obligatorios }}</p>
   </div>
+  {% for seccion in formulario.secciones %}
+  <fieldset class="cotizacion-form__section">
+    <legend><span class="cotizacion-form__number" aria-hidden="true">{{ forloop.counter|stringformat:'02d' }}</span>{{ seccion.titulo }}</legend>
+    <div class="cotizacion-form__grid">
+      {% for c in seccion.campos %}
+      <div class="cotizacion-form__field cotizacion-form__field--{{ c.ancho|default:'12' }}">
+        <label for="cotizacion-{{ c.nombre }}">{{ c.etiqueta }}{% if c.requerido %} <span class="cotizacion-form__required" aria-hidden="true">*</span>{% endif %}</label>
+        {% if c.tipo == 'select' %}
+        <select id="cotizacion-{{ c.nombre }}" name="{{ c.nombre }}"{% if c.requerido %} required{% endif %}>
+          {% for o in c.opciones %}
+          <option value="{{ o.valor }}"{% if c.valor and o.valor == c.valor %} selected{% endif %}>{{ o.texto }}</option>
+          {% endfor %}
+        </select>
+        {% elif c.tipo == 'textarea' %}
+        <textarea id="cotizacion-{{ c.nombre }}" name="{{ c.nombre }}" rows="4" placeholder="{{ c.placeholder|default:'' }}"{% if c.requerido %} required{% endif %}></textarea>
+        {% else %}
+        <input type="{{ c.tipo }}" id="cotizacion-{{ c.nombre }}" name="{{ c.nombre }}" placeholder="{{ c.placeholder|default:'' }}"{% if c.requerido %} required{% endif %}>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </fieldset>
   {% endfor %}
-  <hr class="my-4">
-  <button class="w-100 btn btn-estancol btn-lg" type="submit">{{ formulario.boton }}</button>
+  <div class="cotizacion-form__footer">
+    <button class="cotizacion-form__submit" type="submit">{{ formulario.boton }} <span aria-hidden="true">→</span></button>
+  </div>
 </form>
