@@ -1,0 +1,45 @@
+{
+  "_ayuda": [
+    "Textos de la página Productos. El catálogo de productos, imágenes, fichas, proyectos y descargas se edita en productos/data/catalogo.json.",
+    "Guardar este archivo en UTF-8. Los cambios se leen automáticamente al actualizar la página."
+  ],
+  "seo": {"titulo": "Productos | Estancol", "descripcion": "Explora estanterías industriales y soluciones de almacenamiento para tu proyecto."},
+  "portada": {
+    "etiqueta": "SOLUCIONES PARA CADA ESPACIO",
+    "titulo": "Un espacio mejor comienza con la solución adecuada.",
+    "descripcion": "Explora nuestras estanterías y complementos, conoce sus características y descubre proyectos realizados.",
+    "imagen": "images/header-estanterias.jpg",
+    "imagen_alt": "Estanterías industriales instaladas en una bodega",
+    "boton": "Explorar productos",
+    "contacto": "Hablar con un asesor",
+    "contacto_enlace": "pagina:contactenos"
+  },
+  "catalogo": {
+    "etiqueta": "NUESTRO CATÁLOGO",
+    "titulo": "Encuentra la solución para tu proyecto.",
+    "descripcion": "Selecciona una categoría o busca el producto que necesitas.",
+    "buscar": "Buscar producto...",
+    "buscar_accesible": "Buscar producto",
+    "filtros_accesible": "Filtrar por categoría",
+    "todos": "Todos",
+    "descargas": "Descargar catálogos",
+    "productos_singular": "producto",
+    "productos_plural": "productos",
+    "ver_detalles": "Ver detalles",
+    "proyecto_singular": "proyecto",
+    "proyecto_plural": "proyectos",
+    "vacio_titulo": "No encontramos productos con esa búsqueda.",
+    "vacio_texto": "Prueba con otra palabra o elige «Todos»."
+  },
+  "detalle": {
+    "cerrar": "Cerrar",
+    "producto": "Producto",
+    "ficha": "Ficha técnica",
+    "proyectos": "Proyectos",
+    "cotizar": "Solicitar cotización",
+    "cotizar_enlace": "pagina:contactenos",
+    "abrir_ficha": "Abrir en tamaño completo",
+    "foto_proyecto": "Fotografía del proyecto",
+    "volver_producto": "Volver al producto"
+  }
+}
