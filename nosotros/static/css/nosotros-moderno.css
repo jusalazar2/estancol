@@ -1,0 +1,88 @@
+/* Estilos exclusivos de la página Nosotros. El contenido vive en inicio/data/nosotros.json. */
+.nosotros { --n-ink: #142d29; --n-muted: #586b65; --n-green: #16834a; --n-lime: #c6ef76; --n-paper: #f5f7f3; color: var(--n-ink); background: #fff; overflow: hidden; }
+.nosotros *, .nosotros *::before, .nosotros *::after { box-sizing: border-box; }
+.nosotros-wrap { width: min(100% - 3rem, 1180px); margin-inline: auto; }
+.nosotros-section { padding: clamp(4.5rem, 8vw, 8rem) 0; }
+.nosotros h1, .nosotros h2, .nosotros h3, .nosotros p { margin-top: 0; }
+.nosotros h1, .nosotros h2, .nosotros h3 { letter-spacing: -.04em; line-height: 1.08; font-weight: 750; }
+.nosotros h2 { font-size: clamp(2.1rem, 4.5vw, 3.7rem); }
+.nosotros p { line-height: 1.75; }
+.nosotros-eyebrow { color: var(--n-green); font-size: .75rem; font-weight: 800; letter-spacing: .16em; line-height: 1.4 !important; margin-bottom: 1.25rem; }
+.nosotros-eyebrow--light { color: var(--n-lime); }
+.nosotros-hero { position: relative; min-height: min(720px, 82vh); display: flex; align-items: center; background: #172d29; color: #fff; isolation: isolate; }
+.nosotros-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 25, 22, .93) 0%, rgba(7, 25, 22, .76) 46%, rgba(7, 25, 22, .25) 100%); z-index: -1; }
+.nosotros-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.nosotros-hero__content { padding-block: 7rem 6rem; }
+.nosotros-hero h1 { max-width: 760px; font-size: clamp(3rem, 7.3vw, 6rem); margin-bottom: 1.5rem; }
+.nosotros-hero__lead { max-width: 610px; color: #edf4ee; font-size: clamp(1.05rem, 1.6vw, 1.22rem); }
+.nosotros-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.nosotros-btn { display: inline-flex; justify-content: center; align-items: center; gap: 1.2rem; padding: 1rem 1.35rem; border: 1px solid transparent; border-radius: .45rem; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+.nosotros-btn:focus-visible { outline: 3px solid #72c9ff; outline-offset: 4px; }
+.nosotros-btn--primary { background: var(--n-lime); color: #183522; }
+.nosotros-btn--primary:hover { background: #dcf8a6; color: #183522; }
+.nosotros-btn--outline { border-color: rgba(255,255,255,.7); color: #fff; }
+.nosotros-btn--outline:hover { background: #fff; color: #142d29; }
+.nosotros-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2.5rem, 7vw, 7rem); }
+.nosotros-copy p:not(.nosotros-eyebrow) { color: var(--n-muted); font-size: 1.04rem; }
+.nosotros-copy h2 { margin-bottom: 1.65rem; }
+.nosotros-photo { position: relative; padding: 0 0 2rem 2rem; }
+.nosotros-photo::before { content: ""; position: absolute; inset: 2rem 2rem 0 0; background: #dfeddf; border-radius: .6rem; }
+.nosotros-photo img, .nosotros-technology__image img { position: relative; display: block; width: 100%; height: 450px; object-fit: cover; border-radius: .6rem; }
+.nosotros-photo__note { position: absolute; right: -1rem; bottom: 0; max-width: 265px; margin: 0; padding: 1.35rem 1.5rem; color: #fff; background: #174d3a; border-radius: .5rem; font-weight: 700; line-height: 1.4 !important; box-shadow: 0 16px 40px #142d2929; }
+.nosotros-purpose { background: var(--n-paper); }
+.nosotros-section-heading { max-width: 750px; margin-bottom: 2.75rem; }
+.nosotros-section-heading > p:not(.nosotros-eyebrow) { color: var(--n-muted); font-size: 1.05rem; }
+.nosotros-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.nosotros-card { min-height: 275px; padding: clamp(2rem, 4vw, 3rem); background: #fff; border: 1px solid #e1e9e2; border-radius: .65rem; }
+.nosotros-card--accent { background: #e4f1e7; border-color: #e4f1e7; }
+.nosotros-card__icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: 1.8rem; background: #eaf5e3; color: #16834a; border-radius: 50%; font-size: 1.5rem; }
+.nosotros-card--accent .nosotros-card__icon { background: #fff; }
+.nosotros-card h3 { font-size: 1.7rem; }
+.nosotros-card p { color: var(--n-muted); margin-bottom: 0; }
+.nosotros-technology__image img { height: 440px; }
+.nosotros-technology__detail { border-left: 3px solid #16834a; padding-left: 1.2rem; color: var(--n-ink) !important; font-weight: 650; }
+.nosotros-quality { background: #f7f9f6; }
+.nosotros-certifications { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.nosotros-certification { padding: 1.8rem; background: white; border: 1px solid #e2eae3; border-radius: .55rem; }
+.nosotros-certification strong, .nosotros-certification span { display: block; }
+.nosotros-certification strong { font-size: 1.35rem; color: #146c42; margin-bottom: .4rem; }
+.nosotros-certification span { color: var(--n-muted); }
+.nosotros-cta { padding: 4.5rem 0; background: #143c31; color: #fff; }
+.nosotros-cta__inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.nosotros-cta h2 { max-width: 760px; }
+.nosotros-cta p:not(.nosotros-eyebrow) { color: #d5e7dc; margin-bottom: 0; }
+.nosotros-cta .nosotros-btn { flex-shrink: 0; }
+
+/* El selector compartido de Bootstrap cambia data-bs-theme en <html>.
+   Mantener portada y llamada a la acción oscuras en ambos temas, pero adaptar
+   las secciones, tarjetas y textos a la misma paleta oscura de Inicio. */
+[data-bs-theme="dark"] .nosotros {
+  --n-ink: #edf3ef;
+  --n-muted: #c3cec8;
+  --n-green: #70d99d;
+  --n-paper: #21272a;
+  background: #252a2d;
+}
+[data-bs-theme="dark"] .nosotros-purpose { background: var(--n-paper); }
+[data-bs-theme="dark"] .nosotros-quality { background: #21272a; }
+[data-bs-theme="dark"] .nosotros-card,
+[data-bs-theme="dark"] .nosotros-certification { background: #191f22; border-color: #384540; }
+[data-bs-theme="dark"] .nosotros-card--accent { background: #203c30; border-color: #355947; }
+[data-bs-theme="dark"] .nosotros-card__icon { background: #293f34; color: #87e2aa; }
+[data-bs-theme="dark"] .nosotros-card--accent .nosotros-card__icon { background: #31513e; }
+[data-bs-theme="dark"] .nosotros-certification strong { color: #87e2aa; }
+[data-bs-theme="dark"] .nosotros-photo::before { background: #31503e; }
+[data-bs-theme="dark"] .nosotros-technology__detail { border-color: #70d99d; }
+
+@media (max-width: 767px) {
+  .nosotros-wrap { width: min(100% - 2rem, 1180px); }
+  .nosotros-hero { min-height: 620px; }
+  .nosotros-hero::after { background: linear-gradient(90deg, rgba(7,25,22,.9), rgba(7,25,22,.64)); }
+  .nosotros-hero__content { padding-block: 6rem 4rem; }
+  .nosotros-split, .nosotros-cards, .nosotros-certifications { grid-template-columns: 1fr; }
+  .nosotros-split--reverse .nosotros-technology__image { order: 2; }
+  .nosotros-photo { padding-left: 1rem; }
+  .nosotros-photo img, .nosotros-technology__image img { height: 330px; }
+  .nosotros-photo__note { right: 0; }
+  .nosotros-cta__inner { align-items: flex-start; flex-direction: column; }
+}

@@ -1,5 +1,7 @@
 from django.shortcuts import render
 
-# Create your views here.
+from inicio.contenido import cargar_json
+
+
 def cargarInicio(request):
-    return render(request, 'nosotros.html')
+    return render(request, 'nosotros.html', {'pagina': cargar_json('nosotros')})
