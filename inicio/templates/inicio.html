@@ -17,941 +17,233 @@
   </symbol>
 </svg>
 {% endblock %}
+{% load static enlaces %}
+{% block titulo %}{{ pagina.titulo_pagina }}{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/inicio-moderno.css' %}">
+{% endblock %}
 
 {% block content %}
-<main>
+<script>document.documentElement.classList.add('js');</script>
+<main class="inicio-moderno">
 
-    <div id="myCarousel" class="carousel slide mb-6" data-bs-ride="carousel">
+  <!-- Portada -->
+  <section class="hero" aria-label="{{ sitio.marca.nombre }}">
+    <div id="portada" class="carousel slide carousel-fade" data-bs-ride="carousel">
       <div class="carousel-indicators">
-        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        {% for s in pagina.portada %}
+        <button type="button" data-bs-target="#portada" data-bs-slide-to="{{ forloop.counter0 }}"
+          {% if forloop.first %}class="active" aria-current="true"{% endif %}
+          aria-label="{{ sitio.interfaz.diapositiva }} {{ forloop.counter }}"></button>
+        {% endfor %}
       </div>
       <div class="carousel-inner">
-        <div class="carousel-item active" style="background-image: url('../static/images/modulo1-carrusel1/1-carrucel-Imagen1.png'); background-size: cover; background-position: center;">
-          <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <rect width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-          </svg>
-          <div class="container">
-            <div class="carousel-caption text-start">
-              <h1>Somos Estancol.</h1>
-              <p class="opacity-75">Una empresa metalmecánica con producto 100% colombiano, especializada en la fabricación e instalación de Estanterías metálicas de tipo industrial en Bogotá. Brindando Soluciones técnicas en almacenamiento para bodegas buscando optimizar los espacios, mejorando las operaciones de distribución control y manipulación de producto.</p>
-              <p><a class="btn btn-lg btn-primary" href="/nosotros">Nosotros</a></p>
+        {% for s in pagina.portada %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}"
+          style="background-image: url('{% static s.imagen %}');">
+          <div class="hero-overlay"></div>
+          <div class="container hero-contenido">
+            <div class="col-lg-7">
+              <h1>{{ s.titulo }}</h1>
+              <p>{{ s.texto }}</p>
+              <a class="btn btn-lg btn-estancol mt-2" href="{{ s.boton.enlace|enlace }}">{{ s.boton.texto }}</a>
             </div>
           </div>
         </div>
-        <div class="carousel-item" style="background-image: url('../static/images/modulo1-carrusel1/1-carrucel-Imagen2.jpg'); background-size: cover; background-position: center;">
-          <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <rect width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-          </svg>
-          <div class="container">
-            <div class="carousel-caption">
-              <h1>Empresa Certificada.</h1>
-              <p class="opacity-75">Certificados en ISO 9001, 14001, 45001, a través de los años se ha consolidado como una de las compañías líderes en la industria del almacenamiento y logística interna, con experiencia en el diseño, fabricación, comercialización e instalación de estanterías y sistemas de archivos para almacenaje de todo tipo de productos.</p>
-              <p><a class="btn btn-lg btn-primary" href="/productos">Productos</a></p>
-            </div>
-          </div>
-        </div>
-        <div class="carousel-item" style="background-image: url('../static/images/modulo1-carrusel1/1-carrucel-Imagen3.jpg'); background-size: cover; background-position: center;">
-          <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <rect width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-          </svg>
-          <div class="container">
-            <div class="carousel-caption text-end">
-              <h1>Innovacion y logistica.</h1>
-              <p >A través de desarrollos propios y tecnología de punta damos respuesta a diversos requerimientos y necesidades de la industria, involucrando diversos procesos apoyados en un equipo multidisciplinario de personas capacitadas y comprometidas en cada una de las áreas de trabajo teniendo presente la satisfacción de nuestros clientes. Todo estos lo logramos gracias a dos factores: Tecnología de punta y talento humano calificado.</p>
-              <p><a class="btn btn-lg btn-primary" href="/contactenos">Contactanos</a></p>
-            </div>
-          </div>
-        </div>
+        {% endfor %}
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+      <button class="carousel-control-prev" type="button" data-bs-target="#portada" data-bs-slide="prev">
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
+        <span class="visually-hidden">{{ sitio.interfaz.anterior }}</span>
       </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+      <button class="carousel-control-next" type="button" data-bs-target="#portada" data-bs-slide="next">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
+        <span class="visually-hidden">{{ sitio.interfaz.siguiente }}</span>
       </button>
     </div>
-  
-    
-    <div class="container marketing">  
-      <!-- Conozca sobre nosotros -->
-      <div class="row featurette" >
-        <div class="col-md-7 order-md-1">
-          <h2 class="featurette-image fw-bold lh-1">Conozca  
-            <span class="text-body-secondary">sobre nosotros</span>
-          </h2>
-          <p class="lead">Somos una empresa metalmecánica 100% colombiana con más de 20 años de experiencia. Nos especializamos en la fabricación e instalación de estanterías metálicas industriales a nivel nacional e internacional, así como en la fabricación de mobiliario de oficina. Hasta la fecha, hemos completado exitosamente más de 500 proyectos. Nuestro enfoque está en brindar soluciones mobiliarios y  técnicas para el almacenamiento en bodegas, con el objetivo de optimizar espacios y mejorar las operaciones de distribución, control y manipulación de productos.</p>
+  </section>
+
+  <!-- Cifras -->
+  <div class="container cifras">
+    <div class="row g-3 row-cols-2 row-cols-lg-4">
+      {% for c in pagina.cifras %}
+      <div class="col revelar">
+        <div class="cifra">
+          <div class="valor">{{ c.valor }}</div>
+          <div class="texto">{{ c.texto }}</div>
         </div>
-        <div class="col-md-5 order-md-2 " >
-          <div style="border: 2px solid green; display: inline-block;">
-            <video class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto image-zoom" width="200" height="250" controls autoplay  loop>
-              <source src="../static/video/video.mp4" type="video/mp4">
-              Tu navegador no soporta el elemento de video.
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Sobre nosotros -->
+  <section class="seccion" id="{{ pagina.acerca.id }}">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 revelar">
+          <h2 class="seccion-titulo">{{ pagina.acerca.titulo }} <span>{{ pagina.acerca.subtitulo }}</span></h2>
+          <p class="lead mt-4">{{ pagina.acerca.texto }}</p>
+          <a class="btn btn-estancol mt-2" href="{{ pagina.acerca.boton.enlace|enlace }}">{{ pagina.acerca.boton.texto }}</a>
+        </div>
+        <div class="col-lg-5 revelar">
+          <div class="marco-media">
+            <video controls autoplay muted loop playsinline preload="metadata">
+              <source src="{% static pagina.acerca.video %}" type="video/mp4">
+              {{ pagina.acerca.video_aviso }}
             </video>
           </div>
         </div>
       </div>
-
-      <hr class="featurette-divider">
-
-      <!-- Clasificacion de obras -->
-      <div class="row">
-        <div class="col-lg-3">
-          <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false" >
-            <title>Obra Civil</title>
-            <image href="../static/images/modulo3/3-modulo3-imagen1.jpg" width="100%" height="100%" preserveAspectRatio="none" />
-            <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-            <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-          </svg>
-          <h2 class="fw-normal">Obra Civil</h2>
-          <p>El trabajo de obra civil necesario para instalar estantería industrial incluye la preparación y nivelación del suelo, la realización de anclajes y refuerzos estructurales, y la adecuación del espacio para garantizar la seguridad y estabilidad de las estanterías. Esto puede implicar la demolición de superficies existentes, el refuerzo de cimientos o la instalación de sistemas eléctricos o de iluminación según los requisitos del proyecto. La obra civil debe cumplir con las normativas locales y proporcionar una base sólida para el correcto funcionamiento de las estanterías industriales.</p>
-          
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-3">
-          <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <title>Mobiliario para oficina</title>
-            <image href="../static/images/modulo3/3-modulo3-imagen2.jpg" width="100%" height="100%" preserveAspectRatio="none" />
-            <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-            <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-          </svg>
-          <h2 class="fw-normal">Mobiliario para oficina</h2>
-          <p>La fabricación e instalación de mobiliario para oficina incluye el diseño personalizado de escritorios, estanterías, archivadores y otros elementos según las necesidades del espacio. La fabricación se realiza con materiales de alta calidad, garantizando durabilidad y funcionalidad. Posteriormente, se lleva a cabo la instalación de los muebles en el lugar, asegurando un montaje adecuado y optimizando el uso del espacio, todo conforme a los requisitos del cliente y las normativas de seguridad.</p>
-          
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-3">
-          <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <title>Estanteria industrial</title>
-            <image href="../static/images/modulo3/3-modulo3-imagen3.JPG" width="100%" height="100%" preserveAspectRatio="none" />
-            <rect class="opacity-50"  width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-            <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-          </svg>
-          <h2 class="fw-normal">Estanteria industrial</h2>
-          <p>La fabricación e instalación de estantería industrial abarca diferentes tipos de estructuras según la carga y necesidades específicas del cliente: estanterías livianas, semipesadas, pesadas y superpesadas. Se comienza con el diseño personalizado, adaptado a los requerimientos de almacenamiento, utilizando materiales adecuados para cada tipo de carga. La fabricación de cada sistema garantiza la resistencia y durabilidad necesarias. Posteriormente, se realiza una instalación eficiente y segura, asegurando que cada estantería, independientemente de su peso, esté correctamente fijada y optimice el espacio disponible para un uso seguro y funcional.</p>
-          
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-3">
-          <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <title>Archivo Movil</title>
-            <image href="../static/images/modulo3/3-modulo3-imagen4.PNG" width="100%" height="100%" preserveAspectRatio="none" />
-            <rect class="opacity-50"  width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-            <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-          </svg>
-          <h2 class="fw-normal">Archivo Movil</h2>
-          <p>La fabricación e instalación de archivadores móviles consiste en el diseño y producción a medida de sistemas de almacenamiento dinámicos y eficientes, que permiten optimizar el espacio en oficinas o almacenes. Los archivadores se fabrican con materiales resistentes y mecanismos de desplazamiento suaves para facilitar su uso. La instalación incluye el montaje preciso de las estructuras y la configuración de los sistemas móviles, asegurando su correcto funcionamiento y cumplimiento de las normativas de seguridad, maximizando la capacidad de almacenamiento y la accesibilidad.</p>
-          
-        </div>
-      </div>
-
-      <hr class="featurette-divider">    
-
-      <!-- tecnologia -->
-      <div class="row featurette">
-        <div class="col-md-7 order-md-2 ">
-          <h2 class="featurette-image fw-normal lh-1 ">Oh sí, es así de bueno.  
-            <span class="text-body-secondary ">Ver por ti mismo.</span>
-          </h2>
-          <p>Nuestros estantes son simplemente lo mejor. Diseñados con los más altos estándares de calidad y atención al detalle, ofrecemos soluciones de almacenamiento que no solo son funcionales, sino que también agregan estilo a cualquier espacio. Desde su durabilidad hasta su versatilidad, nuestros estantes son la opción ideal para organizar y mostrar tus pertenencias de manera elegante. Descubre por qué nuestros clientes nos eligen una y otra vez. ¡Te invitamos a experimentar la excelencia con nuestros estantes hoy mismo!</p>
-        </div>
-        <div class="col-md-5 order-md-1">
-          <div style="border: 2px solid green; display: inline-block;">
-            <svg class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto image-zoom" width="500" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 500x500" preserveAspectRatio="xMidYMid slice" focusable="false">
-              <title>Placeholder</title>
-              <rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/>
-              <image href="../static/images/modulo4/4-modulo4-imagen1.jpeg " width="100%" height="100%" preserveAspectRatio="none" />
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">Tecnologia</text>
-              
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <hr class="featurette-divider">
     </div>
+  </section>
 
-    <!-- Segundo carriusel -->
-    <div id="myCarouselItem" class="carousel slide mb-6" data-bs-ride="carousel">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#myCarouselItem" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#myCarouselItem" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#myCarouselItem" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        
-      </div>
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <div class="container" >
-            <div class="row row-cols-1 row-cols-lg-3 align-items-stretch ">
-              <div class="col">
-                <a href="{% url 'productos' %}#Estanteria_superpesada">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom " style="background-image: url('../static/images/modulo5/5-modulo5-imagen1-ESTANTERIA\ INDUSTRIAL.PNG');">                  
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Estanteria industrial</h3> 
-                    <ul class="d-flex list-unstyled mt-auto">
-                      
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Estanteria_mezanine">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen2-MEZZANINE.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Mezzanine</h3>
-                    <ul class="d-flex list-unstyled mt-auto">                   
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Estanteria_cantilever">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen3-ESTANTERIAS\ CANTILIVER.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Estanteria Cantiliver</h3>
-                    <ul class="d-flex list-unstyled mt-auto">                   
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div> 
-        <div class="carousel-item ">
-          <div class="container" >
-            <div class="row row-cols-1 row-cols-lg-3 align-items-stretch ">
-              <div class="col">
-                <a href="{% url 'productos' %}#Entrepiso_troquelado">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen4-COMPLEMENTOS\ PARA\ ESTANTERIAS.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Complementos Estanterias</h3>
-                    <ul class="d-flex list-unstyled mt-auto">
-          
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Estacion_tipo_california">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen5-MOBILIARIO.jpg');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Mobiliario</h3>
-                    <ul class="d-flex list-unstyled mt-auto">
-               
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Archivadores">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen6-COMPLEMENTOS\ MOBILIARIO.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Complementos Mobiliarios</h3> 
-                    <ul class="d-flex list-unstyled mt-auto">
-               
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div> 
-        <div class="carousel-item ">
-          <div class="container" >
-            <div class="row row-cols-1 row-cols-lg-3 align-items-stretch ">
-              <div class="col">
-                <a href="{% url 'productos' %}#Apoyos_y_bases">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen7-MUEBLES\ EN\ FORMICA.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Muebles en formica</h3>
-                    <ul class="d-flex list-unstyled mt-auto">
-               
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Divisiones_y_puertas_en_vidrios">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen8-DIVISIONES\ MODULARES.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Divisiones Modulares</h3>
-                    <ul class="d-flex list-unstyled mt-auto">
-                   
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-        
-              <div class="col">
-                <a href="{% url 'productos' %}#Divisiones_y_puertas_en_vidrios">
-                <div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg card-zoom" style="background-image: url('../static/images/modulo5/5-modulo5-imagen9-DIVISIONES\ EN\ VIDRIO.PNG');">
-                  <div class="d-flex flex-column h-100 p-5 pb-3 text-shadow-1">
-                    <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">Divisiones y puertas en vidrio</h3>
-                    <ul class="d-flex list-unstyled mt-auto">
-                  
-                    </ul>
-                  </div>
-                </div>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>             
-      </div>
-      <!-- Controles del carrusel -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#myCarouselItem" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#myCarouselItem" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
-     
-    <div class="container marketing"> 
-  
-      <div class="row featurette">
-        <div class="col-md-7">
-          <h2 class="featurette-image fw-normal lh-1">Y por último, este. 
-            <span class="text-body-secondary">Incompareble.</span>
-          </h2>
-          <p class="lead">Nuestros estantes son una combinación perfecta de belleza y durabilidad. Cada uno de nuestros diseños está meticulosamente elaborado para realzar la estética de tu espacio, mientras que su construcción robusta garantiza una larga vida útil. Desde estilos modernos hasta clásicos, nuestros estantes no solo embellecen tu hogar u oficina, sino que también resisten el paso del tiempo con elegancia. Descubre la belleza duradera de nuestros estantes y transforma tu entorno con estilo y confianza.</p>
-        </div>
-        <div class="col-md-5">
-          <div style="border: 2px solid green; display: inline-block;">
-            <svg class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto image-zoom" width="500" height="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: 500x500" preserveAspectRatio="xMidYMid slice" focusable="false">
-              <title>Placeholder</title>
-              <rect width="100%" height="100%" fill="var(--bs-secondary-bg)"/>              
-              <image href="../static/images/modulo6/6-modulo6-imagen1.jpg" width="100%" height="100%" preserveAspectRatio="none" />
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">Innovacion</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-  
-      <hr class="featurette-divider">
-  
-      <!-- /END THE FEATURETTES -->
-  
-    </div>
-  
-    <div id="myCarouselItem1" class="carousel slide mb-6" data-bs-ride="carousel">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#myCarouselItem1" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#myCarouselItem1" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#myCarouselItem1" data-bs-slide-to="2" aria-label="Slide 3"></button>
-        <button type="button" data-bs-target="#myCarouselItem1" data-bs-slide-to="3" aria-label="Slide 4"></button>
-      </div>
-      <div class="container marketing">
-        <div class="carousel-inner"> 
-          <div class="carousel-item active">
-            <div class="row justify-content-center">
-              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                <div class="col">
-                  <a href="{% url 'productos' %}#Liviana_eco">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title> <image href="../static\images/modulo7/7-modulo7-imagen1-ponal.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">ponal</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">ponal</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Liviana</button>                         
-                        </div>                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_bibliofijos">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen2-dirsanidad.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Dir. Sanidad</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Dir.Sanidad</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Bibliofijos</button>
-                        
-                        </div>
-                     
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_semipesada">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen3-panamericana.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Panamericana</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Panamericana</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanterias Semipesadas</button>
-                          
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-              </div>
-            </div> 
-          </div> 
-          <div class="carousel-item">
-            <div class="row justify-content-center">
-              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_pesada">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen4-ecopetrol.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Ecopetrol</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Ecopetrol</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Pesada</button>
-                          
-                        </div>
-                      
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_superpesada">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen5-cruzverde.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Cruz Verde</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Cruz verde</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Super Pesada</button>
-                   
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_mezanine">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images\/modulo7/7-modulo7-imagen6-mountain.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Mountain Food</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Mountain Food</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Mezanine</button>
-                         
-                        </div>
-                      
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-              </div>
-            </div> 
-          </div> 
-          <div class="carousel-item">
-            <div class="row justify-content-center">
-              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                <div class="col">
-                  <a href="{% url 'productos' %}#Estanteria_cantilever">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen7-electrohuila.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">helectrohuila</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">HelectroHuila</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Estanteria Cantiliver</button>
-                          
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Archivo_tipo_manual">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen8-defensoria.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Defensoria</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Defensoria</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Archivo Movil Manual</button>
-                          
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Archivo_tipo_mecanico">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen9-secretariasalud.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Secretaria de Salud</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Secretaria de Salud</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Archivo Movil Mecanico</button>
-                       
-                        </div>
-                       
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-              </div>
-            </div> 
-          </div> 
-          <div class="carousel-item">
-            <div class="row justify-content-center">
-              <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                <div class="col">
-                  <a href="{% url 'productos' %}#Archivo_tipo_especial">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen10-museocolonial.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Museo Colonial</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Museo Colonial</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Archivo Movil Especial</button>
-                         
-                        </div>
-                        
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">
-                  <a href="{% url 'productos' %}#Divisiones_y_puertas_en_vidrios">
-                  <div class="card shadow-sm">
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen11-mintrabajo.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Ministerio de trabajo</text></svg>
-                    <div class="card-body">
-                      <p class="card-text">Ministerio de Trabajo</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Divisiones Modulares</button>
-                         
-                        </div>
-                      
-                      </div>
-                    </div>
-                  </div>
-                  </a>
-                </div>
-                <div class="col">         
-                  <a href="{% url 'productos' %}#Vidrio_templado">       
-                  <div class="card shadow-sm">                    
-                    <svg class="bd-placeholder-img card-img-top image-zoom1" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><image href="../static\images/modulo7/7-modulo7-imagen12-gerarchicol.PNG" width="100%" height="100%" preserveAspectRatio="none" /><text x="50%" y="50%" fill="#eceeef" dy=".3em">Archicol</text></svg>                  
-                    <div class="card-body">
-                      <p class="card-text">Gerencia Archicol</p>
-                      <div class="d-flex justify-content-between align-items-center">
-                        <div class="btn-group">                          
-                          <button type="button" class="btn btn-sm btn-outline-secondary">Divisiones vidrio templado/proyectante</button>                       
-                        </div>                      
-                      </div>                    
-                    </div>                  
-                  </div>
-                  </a>
-                </div>
-              </div>
-            </div> 
-          </div>        
-        </div>
-      </div>
-      <!-- Controles del carrusel -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#myCarouselItem1" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#myCarouselItem1" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
-
-    <!-- Nuestros clientes -->
-    <div id="myCarouselItem2" class="carousel" data-bs-ride="carousel" style="height: 500px;">
-      <div class="carousel-indicators">
-        <button type="button" data-bs-target="#myCarouselItem2" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-        <button type="button" data-bs-target="#myCarouselItem2" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        <button type="button" data-bs-target="#myCarouselItem2" data-bs-slide-to="2" aria-label="Slide 3"></button>        
-      </div>
-      <div class="content">
-        <div class="bd-example-snippet bd-code-snippet">
-          <div class="bd-example m-0 border-0">               
-              <div class="container px-4 py-5" id="custom-cards">
-                <h2 class="pb-2 border-bottom">Nuestros clientes</h2>
-              </div>
-          </div>
-        </div>
-      </div>
-      <div class="carousel-inner h-100">
-        <div class="carousel-item active h-100">
-          <div class="row justify-content-center">
-            <div class="bd-example-snippet bd-code-snippet">
-              <div class="bd-example m-0 border-0">               
-                <div class="container">                    
-                  <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5">
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-autosconvoy.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-boxlock.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-bpu.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-consolidacionterritorial.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-cruzverde.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/LOGO-distrycargo.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>                    
-                  </div>
-                </div>
-              </div>   
-            </div>
-          </div>
-        </div> 
-        <div class="carousel-item  h-100">
-          <div class="row justify-content-center">
-            <div class="bd-example-snippet bd-code-snippet">
-              <div class="bd-example m-0 border-0">               
-                <div class="container">                    
-                  <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5">
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-documentosinformatica.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-ecopetrol.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-espacioactivo.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-indupartes.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-invima.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title> 
-                        <image href="../static/images/modulo8/logo-japonkoreas.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>                    
-                  </div>
-                </div>
-              </div>   
-            </div>
-          </div>
-        </div>
-        <div class="carousel-item  h-100">
-          <div class="row justify-content-center">
-            <div class="bd-example-snippet bd-code-snippet">
-              <div class="bd-example m-0 border-0">               
-                <div class="container">                    
-                  <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5">
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-loyalservices.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-mountain.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>              
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/LOGO-panamericana.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/LOGO-policianacional.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-snr.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>
-                    <div class="col-lg-2 d-flex flex-column align-items-center justify-content-center" style="padding: 10px;">
-                      <svg class="bd-placeholder-img rounded-circle image-zoom" width="140" height="140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder" preserveAspectRatio="xMidYMid slice" focusable="false">
-                        <title>Titulo</title>
-                        <image href="../static/images/modulo8/logo-worldcargo.png" width="100%" height="100%" preserveAspectRatio="none" />
-                        <rect class="opacity-50" width="100%" height="100%" fill="var(--bs-secondary-color)"/>
-                        <circle cx="70" cy="70" r="68" fill="transparent" stroke="green" stroke-width="3" />
-                      </svg>
-                    </div>                    
-                  </div>
-                </div>
-              </div>   
-            </div>
-          </div>
-        </div>        
-      </div>   
-      <button class="carousel-control-prev" type="button" data-bs-target="#myCarouselItem2" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#myCarouselItem2" data-bs-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-      </button>
-    </div>
-
-    <!-- Formulario -->
+  <!-- Servicios -->
+  <section class="seccion seccion-alt" id="{{ pagina.servicios.id }}">
     <div class="container">
-      <div class="row g-5">
-        <div class="col-md-5 col-lg-4 order-md-last">
-          <h4 class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-primary">Horarios de atencion</span>
-            <span class="badge bg-primary rounded-pill">*</span>
-          </h4>
-          <ul class="list-group mb-3">
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Lunes</h6>
-                <small class="text-body-secondary">8 Am - 5 PM</small>
-              </div>
-              <span class="text-body-secondary">8 Horas </span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Martes</h6>
-                <small class="text-body-secondary">8 Am - 5 PM</small>
-              </div>
-              <span class="text-body-secondary">8 Horas </span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Miercoles</h6>
-                <small class="text-body-secondary">8 Am - 5 PM</small>
-              </div>
-              <span class="text-body-secondary">8 Horas </span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Jueves</h6>
-                <small class="text-body-secondary">8 Am - 5 PM</small>
-              </div>
-              <span class="text-body-secondary">8 Horas </span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Viernes</h6>
-                <small class="text-body-secondary">8 Am - 5 PM</small>
-              </div>
-              <span class="text-body-secondary">8 Horas </span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between bg-body-tertiary">
-              <div class="text-success">
-                <h6 class="my-0">Sabado</h6>
-                <small class="text-body-secondary">8 Am - 1 PM</small>
-              </div>
-              <span class="text-body-secondary">5 Horas </span>
-            </li>
-           
-          </ul>  
-          
+      <h2 class="seccion-titulo mb-5 revelar">{{ pagina.servicios.titulo }}</h2>
+      <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-4">
+        {% for s in pagina.servicios.items %}
+        <div class="col revelar">
+          <article class="card tarjeta-servicio">
+            <img src="{% static s.imagen %}" alt="{{ s.alt }}" loading="lazy">
+            <div class="card-body">
+              <h3 class="h5 fw-bold">{{ s.titulo }}</h3>
+              <p class="texto-clamp mb-2" id="servicio-{{ forloop.counter }}">{{ s.texto }}</p>
+              <button type="button" class="btn-leer-mas" data-expandir="servicio-{{ forloop.counter }}"
+                data-mas="{{ pagina.servicios.ver_mas }}" data-menos="{{ pagina.servicios.ver_menos }}"
+                aria-expanded="false" aria-controls="servicio-{{ forloop.counter }}">{{ pagina.servicios.ver_mas }}</button>
+            </div>
+          </article>
         </div>
-        <div class="col-md-7 col-lg-8">
-          <h4 class="mb-3">Datos de contacto</h4>
-           <form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
-              {% csrf_token %}
-              <div class="row g-3">
-                
-                <h5 class="mb-1 mt-4 text-primary">Información Comercial</h5>
-                
-                <div class="col-md-6">
-                  <label for="nombre_empresa" class="form-label">Nombre o Razón Social</label>
-                  <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" placeholder="Ej. Juan Pérez o Empresa SAS" required>
-                  <div class="invalid-feedback">Por favor ingrese su nombre o el de su empresa.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Destacados -->
+  <section class="seccion">
+    <div class="container">
+      {% for d in pagina.destacados %}
+      <div class="row align-items-center g-5 destacado {% if not forloop.last %}mb-5 pb-3{% endif %}">
+        <div class="col-lg-6 revelar {% if forloop.counter0|divisibleby:2 %}order-lg-2{% endif %}">
+          <img class="destacado-img" src="{% static d.imagen %}" alt="{{ d.alt }}" loading="lazy">
+        </div>
+        <div class="col-lg-6 revelar {% if forloop.counter0|divisibleby:2 %}order-lg-1{% endif %}">
+          <h2 class="display-6">{{ d.titulo }} <span>{{ d.subtitulo }}</span></h2>
+          <p class="lead mt-3">{{ d.texto }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Productos -->
+  <section class="seccion seccion-alt" id="{{ pagina.productos.id }}">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5 revelar">
+        <h2 class="seccion-titulo mb-0">{{ pagina.productos.titulo }}</h2>
+        <a class="btn btn-estancol-borde" href="{{ pagina.productos.ver_todos.enlace|enlace }}">{{ pagina.productos.ver_todos.texto }}</a>
+      </div>
+      <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+        {% for p in pagina.productos.items %}
+        <div class="col revelar">
+          <a class="tarjeta-producto" href="{{ p.enlace|enlace }}" style="background-image: url('{% static p.imagen %}');">
+            <h3>{{ p.titulo }}</h3>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section class="seccion" id="{{ pagina.proyectos.id }}">
+    <div class="container">
+      <h2 class="seccion-titulo mb-5 revelar">{{ pagina.proyectos.titulo }}</h2>
+      <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4">
+        {% for p in pagina.proyectos.items %}
+        <div class="col revelar">
+          <a class="tarjeta-proyecto" href="{{ p.enlace|enlace }}">
+            <img src="{% static p.imagen %}" alt="{{ p.cliente }}" loading="lazy">
+            <div class="p-3">
+              <p class="cliente">{{ p.cliente }}</p>
+              <p class="producto">{{ p.producto }}</p>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Clientes -->
+  <section class="seccion seccion-alt" id="{{ pagina.clientes.id }}">
+    <div class="container">
+      <h2 class="seccion-titulo centrado text-center mb-5 revelar">{{ pagina.clientes.titulo }}</h2>
+      <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-lg-6">
+        {% for c in pagina.clientes.items %}
+        <div class="col revelar">
+          <div class="logo-cliente"><img src="{% static c.logo %}" alt="{{ c.nombre }}" title="{{ c.nombre }}" loading="lazy"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="seccion" id="{{ pagina.contacto.id }}">
+    <div class="container">
+      <h2 class="seccion-titulo mb-5 revelar">{{ pagina.contacto.titulo }}</h2>
+      <div class="row g-4">
+        <div class="col-lg-8 revelar">
+          <div class="panel">
+            {% include "_formulario.html" with formulario=pagina.contacto.formulario %}
+          </div>
+        </div>
+        <div class="col-lg-4 revelar">
+          <div class="panel lista-horarios">
+            <h3 class="h5 fw-bold mb-3 text-primary">{{ pagina.contacto.horarios_titulo }}</h3>
+            <ul class="list-group list-group-flush">
+              {% for h in pagina.contacto.horarios %}
+              <li class="list-group-item d-flex justify-content-between lh-sm px-0">
+                <div>
+                  <h4 class="h6 my-0">{{ h.dia }}</h4>
+                  <small class="text-body-secondary">{{ h.horas }}</small>
                 </div>
-
-                <div class="col-md-6">
-                  <label for="telefono" class="form-label">Teléfono / Celular de contacto</label>
-                  <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 312 345 6789" required>
-                  <div class="invalid-feedback">Un número de contacto es requerido.</div>
-                </div>
-
-                <div class="col-12">
-                  <label for="correo" class="form-label">Correo electrónico</label>
-                  <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
-                  <div class="invalid-feedback">Ingrese un correo válido para enviarle la cotización.</div>
-                </div>
-
-                <h5 class="mb-1 mt-4 text-primary">Detalles de Ubicación</h5>
-
-                <div class="col-md-4">
-                  <label for="pais" class="form-label">País</label>
-                  <select class="form-select" id="pais" name="pais" required>
-                    <option value="">Seleccione...</option>
-                    <option value="Colombia" selected>Colombia</option>
-                    <option value="Otro">Otro</option>
-                  </select>
-                </div>
-
-                <div class="col-md-4">
-                  <label for="municipio" class="form-label">Ciudad / Municipio</label>
-                  <input type="text" class="form-control" id="municipio" name="municipio" placeholder="Ej. Bogotá" required>
-                </div>
-
-                <div class="col-md-4">
-                  <label for="direccion" class="form-label">Dirección exacta</label>
-                  <input type="text" class="form-control" id="direccion" name="direccion" required>
-                </div>
-
-                <h5 class="mb-1 mt-4 text-primary">Requerimientos del Proyecto</h5>
-
-                <div class="col-md-6">
-                  <label for="tipo_estanteria" class="form-label">Tipo de Estantería de interés</label>
-                  <select class="form-select" id="tipo_estanteria" name="tipo_estanteria" required>
-                    <option value="">Seleccione una opción...</option>
-                    <option value="Carga Pesada (Paletización)">Carga Pesada (Paletización)</option>
-                    <option value="Carga Semipesada (Picking)">Carga Semipesada (Picking)</option>
-                    <option value="Carga Liviana (Ángulo ranurado)">Carga Liviana (Ángulo ranurado)</option>
-                    <option value="Mezzanine / Estructura">Mezzanine / Estructura</option>
-                    <option value="Cantilever">Cantilever</option>
-                    <option value="Drive-in / Drive-through">Drive-in / Drive-through</option>
-                    <option value="No estoy seguro / Necesito asesoría">No estoy seguro / Necesito asesoría</option>
-                  </select>
-                </div>
-
-                <div class="col-md-6">
-                  <label for="capacidad_carga" class="form-label">Capacidad de carga esperada (por nivel)</label>
-                  <select class="form-select" id="capacidad_carga" name="capacidad_carga">
-                    <option value="No especificada">Seleccione (Opcional)...</option>
-                    <option value="Menos de 100 kg">Menos de 100 kg</option>
-                    <option value="De 100 kg a 500 kg">De 100 kg a 500 kg</option>
-                    <option value="De 500 kg a 1000 kg">De 500 kg a 1000 kg</option>
-                    <option value="Más de 1000 kg">Más de 1000 kg</option>
-                  </select>
-                </div>
-
-                <div class="col-12">
-                  <label for="observaciones" class="form-label">Observaciones Adicionales</label>
-                  <textarea class="form-control" id="observaciones" name="observaciones" rows="4" placeholder="Indique las dimensiones del espacio (Alto, Ancho, Fondo), el tipo de producto a almacenar, o cualquier otro requerimiento específico..." required></textarea>
-                  <div class="invalid-feedback">Por favor, detalle brevemente su requerimiento.</div>
-                </div>
-              </div>
-
-              <hr class="my-4">  
-
-              <button class="w-100 btn btn-success btn-lg" type="submit">Solicitar Cotización</button>
-            </form>
-
-          {% if messages %}
-            {% for message in messages %}
-              <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-            {% endfor %}
-          {% endif %}
+                <span class="text-body-secondary">{{ h.total }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
         </div>
       </div>
     </div>
-  </main>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block js %}
+<script>
+  // Aparecer suavemente al hacer scroll
+  (function () {
+    var items = document.querySelectorAll('.revelar');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (i) { i.classList.add('visible'); }); return; }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (i) { obs.observe(i); });
+  })();
+
+  // «Leer más / Leer menos» en las tarjetas de servicios
+  document.querySelectorAll('[data-expandir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.expandir);
+      var abierto = t.classList.toggle('abierto');
+      b.textContent = abierto ? b.dataset.menos : b.dataset.mas;
+      b.setAttribute('aria-expanded', abierto);
+    });
+  });
+</script>
 {% endblock %}

@@ -73,6 +73,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'productos.context_processors.catalogo_menu',
+                'inicio.context_processors.sitio',
             ],
         },
     },

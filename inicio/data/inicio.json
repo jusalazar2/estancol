@@ -1,0 +1,524 @@
+{
+  "_ayuda": [
+    "Todo el texto de la página de inicio sale de este archivo. Edite, guarde y recargue la página.",
+    "Los enlaces usan prefijos: pagina:productos, producto:Liviana_eco, categoria:Estanterias, ancla:contacto, https://..., mailto:..., tel:..., whatsapp:57..., mapa:dirección.",
+    "Las rutas de imágenes y video son relativas a static/ (respete mayúsculas y minúsculas).",
+    "Para revisar que todos los enlaces e imágenes existan: python manage.py validar_enlaces"
+  ],
+  "titulo_pagina": "Estancol | Estanterías metálicas industriales",
+  "portada": [
+    {
+      "imagen": "images/modulo1-carrusel1/1-carrucel-Imagen1.png",
+      "titulo": "Somos Estancol.",
+      "texto": "Una empresa metalmecánica con producto 100% colombiano, especializada en la fabricación e instalación de Estanterías metálicas de tipo industrial en Bogotá. Brindando Soluciones técnicas en almacenamiento para bodegas buscando optimizar los espacios, mejorando las operaciones de distribución control y manipulación de producto.",
+      "boton": {
+        "texto": "Nosotros",
+        "enlace": "pagina:nosotros"
+      }
+    },
+    {
+      "imagen": "images/modulo1-carrusel1/1-carrucel-Imagen2.jpg",
+      "titulo": "Empresa Certificada.",
+      "texto": "Certificados en ISO 9001, 14001, 45001, a través de los años se ha consolidado como una de las compañías líderes en la industria del almacenamiento y logística interna, con experiencia en el diseño, fabricación, comercialización e instalación de estanterías y sistemas de archivos para almacenaje de todo tipo de productos.",
+      "boton": {
+        "texto": "Productos",
+        "enlace": "pagina:productos"
+      }
+    },
+    {
+      "imagen": "images/modulo1-carrusel1/1-carrucel-Imagen3.jpg",
+      "titulo": "Innovacion y logistica.",
+      "texto": "A través de desarrollos propios y tecnología de punta damos respuesta a diversos requerimientos y necesidades de la industria, involucrando diversos procesos apoyados en un equipo multidisciplinario de personas capacitadas y comprometidas en cada una de las áreas de trabajo teniendo presente la satisfacción de nuestros clientes. Todo estos lo logramos gracias a dos factores: Tecnología de punta y talento humano calificado.",
+      "boton": {
+        "texto": "Contactanos",
+        "enlace": "pagina:contactenos"
+      }
+    }
+  ],
+  "cifras": [
+    {
+      "valor": "+20",
+      "texto": "años de experiencia"
+    },
+    {
+      "valor": "+500",
+      "texto": "proyectos completados"
+    },
+    {
+      "valor": "100%",
+      "texto": "colombiana"
+    },
+    {
+      "valor": "ISO",
+      "texto": "9001 · 14001 · 45001"
+    }
+  ],
+  "acerca": {
+    "id": "nosotros",
+    "titulo": "Conozca",
+    "subtitulo": "sobre nosotros",
+    "texto": "Somos una empresa metalmecánica 100% colombiana con más de 20 años de experiencia. Nos especializamos en la fabricación e instalación de estanterías metálicas industriales a nivel nacional e internacional, así como en la fabricación de mobiliario de oficina. Hasta la fecha, hemos completado exitosamente más de 500 proyectos. Nuestro enfoque está en brindar soluciones mobiliarios y técnicas para el almacenamiento en bodegas, con el objetivo de optimizar espacios y mejorar las operaciones de distribución, control y manipulación de productos.",
+    "video": "video/video.mp4",
+    "video_aviso": "Tu navegador no soporta el elemento de video.",
+    "boton": {
+      "texto": "Conocer más",
+      "enlace": "pagina:nosotros"
+    }
+  },
+  "servicios": {
+    "id": "servicios",
+    "titulo": "Qué hacemos",
+    "ver_mas": "Leer más",
+    "items": [
+      {
+        "titulo": "Obra Civil",
+        "imagen": "images/modulo3/3-modulo3-imagen1.jpg",
+        "alt": "Obra Civil",
+        "texto": "El trabajo de obra civil necesario para instalar estantería industrial incluye la preparación y nivelación del suelo, la realización de anclajes y refuerzos estructurales, y la adecuación del espacio para garantizar la seguridad y estabilidad de las estanterías. Esto puede implicar la demolición de superficies existentes, el refuerzo de cimientos o la instalación de sistemas eléctricos o de iluminación según los requisitos del proyecto. La obra civil debe cumplir con las normativas locales y proporcionar una base sólida para el correcto funcionamiento de las estanterías industriales."
+      },
+      {
+        "titulo": "Mobiliario para oficina",
+        "imagen": "images/modulo3/3-modulo3-imagen2.jpg",
+        "alt": "Mobiliario para oficina",
+        "texto": "La fabricación e instalación de mobiliario para oficina incluye el diseño personalizado de escritorios, estanterías, archivadores y otros elementos según las necesidades del espacio. La fabricación se realiza con materiales de alta calidad, garantizando durabilidad y funcionalidad. Posteriormente, se lleva a cabo la instalación de los muebles en el lugar, asegurando un montaje adecuado y optimizando el uso del espacio, todo conforme a los requisitos del cliente y las normativas de seguridad."
+      },
+      {
+        "titulo": "Estanteria industrial",
+        "imagen": "images/modulo3/3-modulo3-imagen3.JPG",
+        "alt": "Estanteria industrial",
+        "texto": "La fabricación e instalación de estantería industrial abarca diferentes tipos de estructuras según la carga y necesidades específicas del cliente: estanterías livianas, semipesadas, pesadas y superpesadas. Se comienza con el diseño personalizado, adaptado a los requerimientos de almacenamiento, utilizando materiales adecuados para cada tipo de carga. La fabricación de cada sistema garantiza la resistencia y durabilidad necesarias. Posteriormente, se realiza una instalación eficiente y segura, asegurando que cada estantería, independientemente de su peso, esté correctamente fijada y optimice el espacio disponible para un uso seguro y funcional."
+      },
+      {
+        "titulo": "Archivo Movil",
+        "imagen": "images/modulo3/3-modulo3-imagen4.PNG",
+        "alt": "Archivo Movil",
+        "texto": "La fabricación e instalación de archivadores móviles consiste en el diseño y producción a medida de sistemas de almacenamiento dinámicos y eficientes, que permiten optimizar el espacio en oficinas o almacenes. Los archivadores se fabrican con materiales resistentes y mecanismos de desplazamiento suaves para facilitar su uso. La instalación incluye el montaje preciso de las estructuras y la configuración de los sistemas móviles, asegurando su correcto funcionamiento y cumplimiento de las normativas de seguridad, maximizando la capacidad de almacenamiento y la accesibilidad."
+      }
+    ],
+    "ver_menos": "Leer menos"
+  },
+  "destacados": [
+    {
+      "titulo": "Oh sí, es así de bueno.",
+      "subtitulo": "Ver por ti mismo.",
+      "texto": "Nuestros estantes son simplemente lo mejor. Diseñados con los más altos estándares de calidad y atención al detalle, ofrecemos soluciones de almacenamiento que no solo son funcionales, sino que también agregan estilo a cualquier espacio. Desde su durabilidad hasta su versatilidad, nuestros estantes son la opción ideal para organizar y mostrar tus pertenencias de manera elegante. Descubre por qué nuestros clientes nos eligen una y otra vez. ¡Te invitamos a experimentar la excelencia con nuestros estantes hoy mismo!",
+      "imagen": "images/modulo4/4-modulo4-imagen1.jpeg",
+      "alt": "Estantes de Estancol"
+    },
+    {
+      "titulo": "Y por último, este.",
+      "subtitulo": "Incomparable.",
+      "texto": "Nuestros estantes son una combinación perfecta de belleza y durabilidad. Cada uno de nuestros diseños está meticulosamente elaborado para realzar la estética de tu espacio, mientras que su construcción robusta garantiza una larga vida útil. Desde estilos modernos hasta clásicos, nuestros estantes no solo embellecen tu hogar u oficina, sino que también resisten el paso del tiempo con elegancia. Descubre la belleza duradera de nuestros estantes y transforma tu entorno con estilo y confianza.",
+      "imagen": "images/modulo6/6-modulo6-imagen1.jpg",
+      "alt": "Diseño e innovación en estantería"
+    }
+  ],
+  "productos": {
+    "id": "productos",
+    "titulo": "Nuestros productos",
+    "ver_todos": {
+      "texto": "Ver catálogo completo",
+      "enlace": "pagina:productos"
+    },
+    "items": [
+      {
+        "titulo": "Estanteria industrial",
+        "imagen": "images/modulo5/5-modulo5-imagen1-ESTANTERIA INDUSTRIAL.PNG",
+        "enlace": "producto:Estanteria_superpesada"
+      },
+      {
+        "titulo": "Mezzanine",
+        "imagen": "images/modulo5/5-modulo5-imagen2-MEZZANINE.PNG",
+        "enlace": "producto:Estanteria_mezanine"
+      },
+      {
+        "titulo": "Estanteria Cantiliver",
+        "imagen": "images/modulo5/5-modulo5-imagen3-ESTANTERIAS CANTILIVER.PNG",
+        "enlace": "producto:Estanteria_cantilever"
+      },
+      {
+        "titulo": "Complementos Estanterias",
+        "imagen": "images/modulo5/5-modulo5-imagen4-COMPLEMENTOS PARA ESTANTERIAS.PNG",
+        "enlace": "producto:Entrepiso_troquelado"
+      },
+      {
+        "titulo": "Mobiliario",
+        "imagen": "images/modulo5/5-modulo5-imagen5-MOBILIARIO.jpg",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "titulo": "Complementos Mobiliarios",
+        "imagen": "images/modulo5/5-modulo5-imagen6-COMPLEMENTOS MOBILIARIO.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "titulo": "Muebles en formica",
+        "imagen": "images/modulo5/5-modulo5-imagen7-MUEBLES EN FORMICA.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "titulo": "Divisiones Modulares",
+        "imagen": "images/modulo5/5-modulo5-imagen8-DIVISIONES MODULARES.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "titulo": "Divisiones y puertas en vidrio",
+        "imagen": "images/modulo5/5-modulo5-imagen9-DIVISIONES EN VIDRIO.PNG",
+        "enlace": "pagina:contactenos"
+      }
+    ]
+  },
+  "proyectos": {
+    "id": "proyectos",
+    "titulo": "Proyectos realizados",
+    "items": [
+      {
+        "cliente": "ponal",
+        "producto": "Estanteria Liviana",
+        "imagen": "images/modulo7/7-modulo7-imagen1-ponal.PNG",
+        "enlace": "producto:Liviana_eco"
+      },
+      {
+        "cliente": "Dir.Sanidad",
+        "producto": "Estanteria Bibliofijos",
+        "imagen": "images/modulo7/7-modulo7-imagen2-dirsanidad.PNG",
+        "enlace": "producto:Estanteria_bibliofijos"
+      },
+      {
+        "cliente": "Panamericana",
+        "producto": "Estanterias Semipesadas",
+        "imagen": "images/modulo7/7-modulo7-imagen3-panamericana.PNG",
+        "enlace": "producto:Estanteria_semipesada"
+      },
+      {
+        "cliente": "Ecopetrol",
+        "producto": "Estanteria Pesada",
+        "imagen": "images/modulo7/7-modulo7-imagen4-ecopetrol.PNG",
+        "enlace": "producto:Estanteria_pesada"
+      },
+      {
+        "cliente": "Cruz verde",
+        "producto": "Estanteria Super Pesada",
+        "imagen": "images/modulo7/7-modulo7-imagen5-cruzverde.PNG",
+        "enlace": "producto:Estanteria_superpesada"
+      },
+      {
+        "cliente": "Mountain Food",
+        "producto": "Estanteria Mezanine",
+        "imagen": "images/modulo7/7-modulo7-imagen6-mountain.PNG",
+        "enlace": "producto:Estanteria_mezanine"
+      },
+      {
+        "cliente": "HelectroHuila",
+        "producto": "Estanteria Cantiliver",
+        "imagen": "images/modulo7/7-modulo7-imagen7-electrohuila.PNG",
+        "enlace": "producto:Estanteria_cantilever"
+      },
+      {
+        "cliente": "Defensoria",
+        "producto": "Archivo Movil Manual",
+        "imagen": "images/modulo7/7-modulo7-imagen8-defensoria.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "cliente": "Secretaria de Salud",
+        "producto": "Archivo Movil Mecanico",
+        "imagen": "images/modulo7/7-modulo7-imagen9-secretariasalud.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "cliente": "Museo Colonial",
+        "producto": "Archivo Movil Especial",
+        "imagen": "images/modulo7/7-modulo7-imagen10-museocolonial.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "cliente": "Ministerio de Trabajo",
+        "producto": "Divisiones Modulares",
+        "imagen": "images/modulo7/7-modulo7-imagen11-mintrabajo.PNG",
+        "enlace": "pagina:contactenos"
+      },
+      {
+        "cliente": "Gerencia Archicol",
+        "producto": "Divisiones vidrio templado/proyectante",
+        "imagen": "images/modulo7/7-modulo7-imagen12-gerarchicol.PNG",
+        "enlace": "pagina:contactenos"
+      }
+    ]
+  },
+  "clientes": {
+    "id": "clientes",
+    "titulo": "Nuestros clientes",
+    "items": [
+      {
+        "nombre": "Autos Convoy",
+        "logo": "images/modulo8/logo-autosconvoy.png"
+      },
+      {
+        "nombre": "Boxlock",
+        "logo": "images/modulo8/logo-boxlock.png"
+      },
+      {
+        "nombre": "BPU",
+        "logo": "images/modulo8/logo-bpu.png"
+      },
+      {
+        "nombre": "Consolidación Territorial",
+        "logo": "images/modulo8/logo-consolidacionterritorial.png"
+      },
+      {
+        "nombre": "Cruz Verde",
+        "logo": "images/modulo8/logo-cruzverde.png"
+      },
+      {
+        "nombre": "Distrycargo",
+        "logo": "images/modulo8/LOGO-distrycargo.png"
+      },
+      {
+        "nombre": "Documentos Informática",
+        "logo": "images/modulo8/logo-documentosinformatica.png"
+      },
+      {
+        "nombre": "Ecopetrol",
+        "logo": "images/modulo8/logo-ecopetrol.png"
+      },
+      {
+        "nombre": "Espacio Activo",
+        "logo": "images/modulo8/logo-espacioactivo.png"
+      },
+      {
+        "nombre": "Indupartes",
+        "logo": "images/modulo8/logo-indupartes.png"
+      },
+      {
+        "nombre": "Invima",
+        "logo": "images/modulo8/logo-invima.png"
+      },
+      {
+        "nombre": "Japón Koreas",
+        "logo": "images/modulo8/logo-japonkoreas.png"
+      },
+      {
+        "nombre": "Loyal Services",
+        "logo": "images/modulo8/logo-loyalservices.png"
+      },
+      {
+        "nombre": "Mountain Food",
+        "logo": "images/modulo8/logo-mountain.png"
+      },
+      {
+        "nombre": "Panamericana",
+        "logo": "images/modulo8/LOGO-panamericana.png"
+      },
+      {
+        "nombre": "Policía Nacional",
+        "logo": "images/modulo8/LOGO-policianacional.png"
+      },
+      {
+        "nombre": "SNR",
+        "logo": "images/modulo8/logo-snr.png"
+      },
+      {
+        "nombre": "World Cargo",
+        "logo": "images/modulo8/logo-worldcargo.png"
+      }
+    ]
+  },
+  "contacto": {
+    "id": "contacto",
+    "titulo": "Solicite su cotización",
+    "horarios_titulo": "Horarios de atencion",
+    "formulario": {
+      "titulo": "Datos de contacto",
+      "boton": "Solicitar Cotización",
+      "secciones": [
+        {
+          "titulo": "Información Comercial",
+          "campos": [
+            {
+              "nombre": "nombre_empresa",
+              "etiqueta": "Nombre o Razón Social",
+              "tipo": "text",
+              "ancho": "6",
+              "requerido": true,
+              "placeholder": "Ej. Juan Pérez o Empresa SAS"
+            },
+            {
+              "nombre": "telefono",
+              "etiqueta": "Teléfono / Celular de contacto",
+              "tipo": "tel",
+              "ancho": "6",
+              "requerido": true,
+              "placeholder": "Ej. 312 345 6789"
+            },
+            {
+              "nombre": "correo",
+              "etiqueta": "Correo electrónico",
+              "tipo": "email",
+              "ancho": "12",
+              "requerido": true,
+              "placeholder": "correo@ejemplo.com"
+            }
+          ]
+        },
+        {
+          "titulo": "Detalles de Ubicación",
+          "campos": [
+            {
+              "nombre": "pais",
+              "etiqueta": "País",
+              "tipo": "select",
+              "ancho": "4",
+              "requerido": true,
+              "opciones": [
+                {
+                  "valor": "",
+                  "texto": "Seleccione..."
+                },
+                {
+                  "valor": "Colombia",
+                  "texto": "Colombia"
+                },
+                {
+                  "valor": "Otro",
+                  "texto": "Otro"
+                }
+              ],
+              "valor": "Colombia"
+            },
+            {
+              "nombre": "municipio",
+              "etiqueta": "Ciudad / Municipio",
+              "tipo": "text",
+              "ancho": "4",
+              "requerido": true,
+              "placeholder": "Ej. Bogotá"
+            },
+            {
+              "nombre": "direccion",
+              "etiqueta": "Dirección exacta",
+              "tipo": "text",
+              "ancho": "4",
+              "requerido": true
+            }
+          ]
+        },
+        {
+          "titulo": "Requerimientos del Proyecto",
+          "campos": [
+            {
+              "nombre": "tipo_estanteria",
+              "etiqueta": "Tipo de Estantería de interés",
+              "tipo": "select",
+              "ancho": "6",
+              "requerido": true,
+              "opciones": [
+                {
+                  "valor": "",
+                  "texto": "Seleccione una opción..."
+                },
+                {
+                  "valor": "Carga Pesada (Paletización)",
+                  "texto": "Carga Pesada (Paletización)"
+                },
+                {
+                  "valor": "Carga Semipesada (Picking)",
+                  "texto": "Carga Semipesada (Picking)"
+                },
+                {
+                  "valor": "Carga Liviana (Ángulo ranurado)",
+                  "texto": "Carga Liviana (Ángulo ranurado)"
+                },
+                {
+                  "valor": "Mezzanine / Estructura",
+                  "texto": "Mezzanine / Estructura"
+                },
+                {
+                  "valor": "Cantilever",
+                  "texto": "Cantilever"
+                },
+                {
+                  "valor": "Drive-in / Drive-through",
+                  "texto": "Drive-in / Drive-through"
+                },
+                {
+                  "valor": "No estoy seguro / Necesito asesoría",
+                  "texto": "No estoy seguro / Necesito asesoría"
+                }
+              ]
+            },
+            {
+              "nombre": "capacidad_carga",
+              "etiqueta": "Capacidad de carga esperada (por nivel)",
+              "tipo": "select",
+              "ancho": "6",
+              "requerido": false,
+              "opciones": [
+                {
+                  "valor": "No especificada",
+                  "texto": "Seleccione (Opcional)..."
+                },
+                {
+                  "valor": "Menos de 100 kg",
+                  "texto": "Menos de 100 kg"
+                },
+                {
+                  "valor": "De 100 kg a 500 kg",
+                  "texto": "De 100 kg a 500 kg"
+                },
+                {
+                  "valor": "De 500 kg a 1000 kg",
+                  "texto": "De 500 kg a 1000 kg"
+                },
+                {
+                  "valor": "Más de 1000 kg",
+                  "texto": "Más de 1000 kg"
+                }
+              ]
+            },
+            {
+              "nombre": "observaciones",
+              "etiqueta": "Observaciones Adicionales",
+              "tipo": "textarea",
+              "ancho": "12",
+              "requerido": true,
+              "placeholder": "Indique las dimensiones del espacio (Alto, Ancho, Fondo), el tipo de producto a almacenar, o cualquier otro requerimiento específico..."
+            }
+          ]
+        }
+      ]
+    },
+    "horarios": [
+      {
+        "dia": "Lunes",
+        "horas": "8 Am - 5 PM",
+        "total": "8 Horas"
+      },
+      {
+        "dia": "Martes",
+        "horas": "8 Am - 5 PM",
+        "total": "8 Horas"
+      },
+      {
+        "dia": "Miercoles",
+        "horas": "8 Am - 5 PM",
+        "total": "8 Horas"
+      },
+      {
+        "dia": "Jueves",
+        "horas": "8 Am - 5 PM",
+        "total": "8 Horas"
+      },
+      {
+        "dia": "Viernes",
+        "horas": "8 Am - 5 PM",
+        "total": "8 Horas"
+      },
+      {
+        "dia": "Sabado",
+        "horas": "8 Am - 1 PM",
+        "total": "5 Horas"
+      }
+    ]
+  }
+}

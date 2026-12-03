@@ -1,0 +1,107 @@
+{
+  "_ayuda": [
+    "Textos comunes a todas las páginas (barra superior, pie de página y botón de WhatsApp).",
+    "Para ver cómo escribir enlaces, consulte la ayuda de inicio.json."
+  ],
+  "marca": {
+    "nombre": "Estancol",
+    "logo": "images/Logo-ESTANCOL-100X24.png",
+    "alt": "Logo de Estancol",
+    "descripcion": "Fabricación e instalación de estanterías metálicas industriales y mobiliario de oficina en Bogotá, Colombia."
+  },
+  "menu": [
+    {
+      "texto": "Inicio",
+      "enlace": "pagina:inicio"
+    },
+    {
+      "texto": "Nosotros",
+      "enlace": "pagina:nosotros"
+    },
+    {
+      "texto": "Productos",
+      "enlace": "pagina:productos"
+    },
+    {
+      "texto": "Catalogo",
+      "catalogo": true
+    },
+    {
+      "texto": "Contactenos",
+      "enlace": "pagina:contactenos"
+    }
+  ],
+  "pie": {
+    "descripcion": "Excelencia en Innovación y Logística: Más de 20 años liderando la fabricación de Racks Industriales y Mobiliario de élite. Descubra la diferencia en Estancol.",
+    "enlaces_titulo": "Te puede interesar",
+    "enlaces": [
+      {
+        "texto": "Inicio",
+        "enlace": "pagina:inicio"
+      },
+      {
+        "texto": "Nosotros",
+        "enlace": "pagina:nosotros"
+      },
+      {
+        "texto": "Productos",
+        "enlace": "pagina:productos"
+      },
+      {
+        "texto": "contactenos",
+        "enlace": "pagina:contactenos"
+      }
+    ],
+    "contacto_titulo": "Contáctanos",
+    "contacto": [
+      {
+        "texto": "www.estanterias.co",
+        "enlace": "https://www.estanterias.co"
+      },
+      {
+        "texto": "proyectos@estanteriasdecolombia.com",
+        "enlace": "mailto:proyectos@estanteriasdecolombia.com"
+      },
+      {
+        "texto": "gerencia@estanteríasdecolombia.com",
+        "enlace": "mailto:gerencia@estanteríasdecolombia.com"
+      },
+      {
+        "texto": "(57) 741 24 06",
+        "enlace": "tel:+577412406"
+      },
+      {
+        "texto": "(+57) 320 25 45 789",
+        "enlace": "tel:+573202545789"
+      },
+      {
+        "texto": "Carrera 69ª No 31-83 Sur  Br. Carvajal",
+        "enlace": "mapa:Carrera 69A No 31-83 Sur, Carvajal, Bogotá"
+      }
+    ],
+    "derechos": "Estancol, SAS. Todos los derechos reservados.",
+    "redes": []
+  },
+  "whatsapp": {
+    "titulo": "Estancol - Servicio al cliente",
+    "descripcion": "¿Necesidad de ayuda? Chatea con nosotros en Whatsapp",
+    "placeholder": "Escribir aqui tu pregunta!",
+    "numero": "573232235789",
+    "disponibilidad": {
+      "monday": "07:00-22:30",
+      "tuesday": "07:00-22:30",
+      "wednesday": "07:00-22:30",
+      "thursday": "07:00-22:30",
+      "friday": "07:00-22:30",
+      "saturday": "09:00-18:30",
+      "sunday": "09:00-22:30"
+    },
+    "avatar": "https://avatars.githubusercontent.com/janl?s=180"
+  },
+  "interfaz": {
+    "anterior": "Anterior",
+    "siguiente": "Siguiente",
+    "diapositiva": "Diapositiva",
+    "menu": "Abrir menú"
+  }
+}

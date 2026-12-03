@@ -1,14 +1,15 @@
+{% load static enlaces %}
 <!doctype html>
-<html lang="en" data-bs-theme="auto">
+<html lang="es" data-bs-theme="auto">
   <head>
     <script src="../static/assets/js/color-modes.js"></script>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
+    <meta name="description" content="{% block descripcion %}{{ sitio.marca.descripcion }}{% endblock %}">
     <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
     <meta name="generator" content="Hugo 0.122.0">
-    <title>Estancol</title>
+    <title>{% block titulo %}{{ sitio.marca.nombre }}{% endblock %}</title>
 
     <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/carousel/">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
@@ -248,34 +249,23 @@
 
     <!-- start TOP BAR -->
     <header class="fixed-top ">
-      <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="Thirteenth navbar example">
+      <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="{{ sitio.marca.nombre }}">
         <div class="container-fluid">
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="Toggle navigation">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="{{ sitio.interfaz.menu }}">
             <span class="navbar-toggler-icon"></span>
           </button>
 
           <div class="collapse navbar-collapse d-lg-flex" id="navbarsExample11">
-            <a class="navbar-brand col-lg-1 me-0 link-zoom" href="/"> <!-- Centrado -->
-              <img src="../static/images/Logo-ESTANCOL-100X24.png" alt="Nombre de la imagen">
+            <a class="navbar-brand col-lg-1 me-0 link-zoom" href="{% url 'inicio' %}">
+              <img src="{% static sitio.marca.logo %}" alt="{{ sitio.marca.alt }}">
             </a>
 
             <ul class="navbar-nav col-lg-7 justify-content-lg-center">
-              <li class="nav-item li-zoom">
-                <a class="nav-link"  href="/">Inicio</a>
-              </li>
-              <li class="nav-item li-zoom">
-                <a class="nav-link" href="/nosotros">Nosotros</a>
-              </li>
-              <!-- Menu de servicios 
-              <li class="nav-item">
-                <a class="nav-link" href="/servicios">Servicios</a>
-              </li> -->
-              <li class="nav-item li-zoom"> 
-                <a class="nav-link" href="{% url 'productos' %}">Productos</a>
-              </li>           
+              {% for item in sitio.menu %}
+              {% if item.catalogo %}
               <li class="nav-item dropdown li-zoom">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    Catalogo 
+                    {{ item.texto }} 
                 </a>
                 <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                     {% for cat in menu_catalogo %}
@@ -283,7 +273,7 @@
                         <ul class="submenu dropdown-menu">
                             {% for e in cat.elementos %}
                             {% if e.subcategoria %}
-                            <li><a class="dropdown-item" href="#">{{ e.subcategoria }} &raquo;</a>
+                            <li><a class="dropdown-item" href="#" data-submenu>{{ e.subcategoria }} &raquo;</a>
                                 <ul class="submenu dropdown-menu">
                                     {% for p in e.productos %}
                                     <li><a class="dropdown-item" href="{% url 'productos' %}#{{ p.id }}">{{ p.titulo }}</a></li>
@@ -299,10 +289,12 @@
                     {% endfor %}
                 </ul>
               </li>
-
+              {% else %}
               <li class="nav-item li-zoom">
-                <a class="nav-link" href="/contactenos">Contactenos</a>
+                <a class="nav-link" href="{{ item.enlace|enlace }}">{{ item.texto }}</a>
               </li>
+              {% endif %}
+              {% endfor %}
               <!-- Menu de un solo nivel 
               <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">  More items  </a>
@@ -379,56 +371,40 @@
     {% block content %}
     {% endblock %}
 
-    <!-- start FOOTER 2-->
+    <!-- start FOOTER 2 (textos y enlaces desde inicio/data/sitio.json) -->
     <div class="container">
-      
       <footer class="py-5">
         <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top"></div>
         <div class="row">
-          <div class="col-6 col-md-4 mb-3">
-            
-            <h5>Excelencia en Innovación y Logística: Más de 20 años liderando la fabricación de Racks Industriales y Mobiliario de élite. Descubra la diferencia en Estancol.</h5>
-            <!--   
-            <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
-            </ul>
-            --> 
+          <div class="col-12 col-md-4 mb-3">
+            <h5>{{ sitio.pie.descripcion }}</h5>
           </div>
-
           <div class="col-6 col-md-4 mb-3">
-            <h5>Te puede interesar </h5>
+            <h5>{{ sitio.pie.enlaces_titulo }}</h5>
             <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="/" class="nav-link p-0 text-body-secondary">Inicio</a></li>
-              <li class="nav-item mb-2"><a href="/nosotros" class="nav-link p-0 text-body-secondary">Nosotros</a></li>
-              <li class="nav-item mb-2"><a href="/productos" class="nav-link p-0 text-body-secondary">Productos</a></li>
-              <li class="nav-item mb-2"><a href="/contactenos" class="nav-link p-0 text-body-secondary">contactenos</a></li>
+              {% for e in sitio.pie.enlaces %}
+              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}" class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
+              {% endfor %}
             </ul>
           </div>
-
           <div class="col-6 col-md-4 mb-4">
-            <h5>Contáctanos</h5>
+            <h5>{{ sitio.pie.contacto_titulo }}</h5>
             <ul class="nav flex-column">
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">www.estanterias.co</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">proyectos@estanteriasdecolombia.com</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">gerencia@estanteríasdecolombia.com</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">(57) 741 24 06</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">(+57) 320 25 45 789</a></li>
-              <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Carrera 69ª No 31-83 Sur  Br. Carvajal</a></li>
+              {% for e in sitio.pie.contacto %}
+              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}"{% if e.enlace|externo %} target="_blank" rel="noopener"{% endif %} class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
+              {% endfor %}
             </ul>
-          </div>         
+          </div>
         </div>
-
         <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
-          <p>&copy; 2024 Estancol, SAS. Todos los derechos reservados.</p>
+          <p>&copy; {% now "Y" %} {{ sitio.pie.derechos }}</p>
+          {% if sitio.pie.redes %}
           <ul class="list-unstyled d-flex">
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#twitter"/></svg></a></li>
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#instagram"/></svg></a></li>
-            <li class="ms-3"><a class="link-body-emphasis" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#facebook"/></svg></a></li>
+            {% for r in sitio.pie.redes %}
+            <li class="ms-3"><a class="link-body-emphasis" href="{{ r.enlace|enlace }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}"><i class="fa fa-{{ r.icono }} fa-lg"></i></a></li>
+            {% endfor %}
           </ul>
+          {% endif %}
         </div>
       </footer>
     </div>
@@ -448,17 +424,17 @@
         </div>
         <div class="wcs_popup_header">
           <span class="fa fa-whatsapp"></span>
-          <strong>Estancol - Servicio al cliente</strong>
-          <div class="wcs_popup_header_description">¿Necesidad de ayuda? Chatea con nosotros en Whatsapp</div>
+          <strong>{{ sitio.whatsapp.titulo }}</strong>
+          <div class="wcs_popup_header_description">{{ sitio.whatsapp.descripcion }}</div>
           </div>  
           <div class="wcs_popup_input" 
-                data-number="573232235789"
-                data-availability='{ "monday":"07:00-22:30", "tuesday":"07:00-22:30", "wednesday":"07:7030-22:30", "thursday":"07:00-22:30", "friday":"07:00-22:30", "saturday":"09:00-18:30", "sunday":"09:00-22:30" }'>
-                <input type="text" placeholder="Escribir aqui tu pregunta!" style="background-color: white;"/>
+                data-number="{{ sitio.whatsapp.numero }}"
+                data-availability='{{ sitio.whatsapp.disponibilidad|a_json }}'>
+                <input type="text" placeholder="{{ sitio.whatsapp.placeholder }}" style="background-color: white;"/>
                 <i class="fa fa-play"></i>
           </div>
           <div class="wcs_popup_avatar">
-            <img src="https://avatars.githubusercontent.com/janl?s=180" alt="">
+            <img src="{{ sitio.whatsapp.avatar }}" alt="">
           </div>
       </div>
     </div>
