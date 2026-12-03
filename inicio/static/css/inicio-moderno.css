@@ -190,7 +190,7 @@
   --home-shadow: 0 14px 45px rgba(0, 0, 0, .18);
 }
 .inicio-moderno .hero .carousel-item { height: auto; min-height: clamp(36rem, 70vh, 48rem); }
-.inicio-moderno .hero-overlay { background: linear-gradient(100deg, rgba(8, 31, 34, .97) 0%, rgba(9, 49, 41, .90) 42%, rgba(8, 43, 35, .35) 100%); }
+.inicio-moderno .hero-overlay { background: linear-gradient(90deg, rgba(10, 18, 22, .91) 0%, rgba(10, 18, 22, .78) 34%, rgba(10, 18, 22, .25) 68%, rgba(10, 18, 22, .08) 100%); }
 .inicio-moderno .hero-contenido { min-height: inherit; padding-top: 5rem; padding-bottom: 8rem; }
 .inicio-moderno .hero-copy { max-width: 46rem; }
 .inicio-moderno .hero-eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.3rem; color: #a4e7b7; font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
@@ -233,7 +233,7 @@
 @media (max-width: 767.98px) {
   .inicio-moderno .hero .carousel-item { min-height: 0; }
   .inicio-moderno .hero-contenido { min-height: 33rem; padding: 3.5rem 2.25rem 7rem; }
-  .inicio-moderno .hero-overlay { background: linear-gradient(110deg, rgba(8, 31, 34, .96), rgba(8, 49, 39, .82)); }
+  .inicio-moderno .hero-overlay { background: linear-gradient(90deg, rgba(10, 18, 22, .88) 0%, rgba(10, 18, 22, .72) 56%, rgba(10, 18, 22, .5) 100%); }
   .inicio-moderno .hero-description { font-size: .96rem; line-height: 1.6; }
   .inicio-moderno .hero .carousel-indicators { margin-bottom: 4rem; }
   .inicio-moderno .seccion { padding: 3.5rem 0; }
