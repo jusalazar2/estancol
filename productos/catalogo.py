@@ -55,7 +55,6 @@ def _normalizar(crudo):
             "imagen": p.get("imagen", ""),
             "ficha_tecnica": p.get("ficha_tecnica", ""),
             "proyectos": [proyectos[i] for i in p.get("proyectos", [])],
-            "contacto": bool(p.get("contacto", False)),
         }
 
     categorias = []

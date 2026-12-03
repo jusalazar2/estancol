@@ -287,353 +287,284 @@
 	</ul>
 </div>
 
-<!-- Barra lateral (se genera desde productos/data/catalogo.json) -->
-<aside class="bd-aside sticky-xl-top text-body-secondary align-self-start mb-3 mb-xl-5 px-2">
-	<h2 class="h6 pt-4 pb-3 mb-4 border-bottom">Catalogo de la pagina</h2>
-	<nav class="small" id="toc">
-		<ul class="list-unstyled ps-3 ">
+<!-- Catálogo (se genera desde productos/data/catalogo.json) -->
+<style>
+	.catalogo-hero { background: linear-gradient(135deg, #0d2b45 0%, #1c5d8c 100%); color: #fff; border-radius: 1.25rem; }
+	.producto-card { cursor: pointer; border: 0; overflow: hidden; }
+	.producto-card .producto-img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; background: #e9ecef; }
+	.producto-card .card-text { color: var(--bs-secondary-color); font-size: .9rem; }
+	.filtros .btn { border-radius: 2rem; }
+	.proyecto-mini { cursor: pointer; border: 0; overflow: hidden; }
+	.proyecto-mini img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+	.ficha-img { max-width: 100%; height: auto; }
+</style>
+
+<div class="container py-4" id="catalogo">
+
+	<!-- Encabezado -->
+	<header class="catalogo-hero p-4 p-md-5 mb-4">
+		<h1 class="display-6 fw-bold mb-2">Catálogo de productos</h1>
+		<p class="lead mb-0">Estanterías y complementos para almacenamiento. Elige un producto para ver su
+			descripción, ficha técnica y proyectos realizados.</p>
+	</header>
+
+	<!-- Buscador, filtros y descargas -->
+	<div class="row g-3 align-items-center mb-4">
+		<div class="col-lg-4">
+			<input type="search" id="buscador" class="form-control form-control-lg" placeholder="Buscar producto..."
+				aria-label="Buscar producto">
+		</div>
+		<div class="col-lg-6 filtros d-flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+			<button type="button" class="btn btn-primary" data-filtro="todos">Todos</button>
 			{% for cat in categorias %}
-			<li class="my-2 fw-bold">{{ cat.titulo }}</li>
-			{% for elemento in cat.elementos %}
-			{% if elemento.subcategoria %}
-			<li class="my-2">
-				<button type="button" class="btn d-inline-flex align-items-center collapsed border-0"
-					data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#toc-{{ cat.uid }}-{{ elemento.uid }}"
-					aria-controls="toc-{{ cat.uid }}-{{ elemento.uid }}">
-					{{ elemento.subcategoria }}
-				</button>
-				<ul class="list-unstyled ps-3 collapse" id="toc-{{ cat.uid }}-{{ elemento.uid }}">
-					{% for p in elemento.productos %}
-					<li>
-						<a class="dropdown-item" href="#{{ p.id }}">{{ p.titulo }}</a>
-					</li>
+			<button type="button" class="btn btn-outline-primary" data-filtro="{{ cat.uid }}" data-id="{{ cat.uid }}">{{ cat.titulo }}</button>
+			{% endfor %}
+		</div>
+		{% if descargas %}
+		<div class="col-lg-2 text-lg-end">
+			<div class="dropdown">
+				<button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+					aria-expanded="false">Descargas</button>
+				<ul class="dropdown-menu dropdown-menu-end">
+					{% for d in descargas %}
+					<li><a class="dropdown-item" href="{% static d.archivo %}" download>{{ d.titulo }}</a></li>
 					{% endfor %}
 				</ul>
-			</li>
-			{% else %}
-			<li class="my-2">
-				<a class="d-inline-flex align-items-center rounded text-decoration-none" href="#{{ elemento.producto.id }}">
-					{{ elemento.producto.titulo }}
-				</a>
-			</li>
-			{% endif %}
-			{% endfor %}
-			{% endfor %}
-			{% if descargas %}
-			<li class="my-2">
-				<button type="button" class="btn d-inline-flex align-items-center collapsed border-0"
-					data-bs-toggle="collapse" aria-expanded="false" data-bs-target="#descargas-collapse"
-					aria-controls="descargas-collapse">
-					Descargas
-				</button>
-				<ul class="list-unstyled ps-3 collapse" id="descargas-collapse">
-					<li>
-						{% for d in descargas %}
-						<a class="d-flex align-items-center" href="{% static d.archivo %}" download>{{ d.titulo }}</a>
-						{% endfor %}
-					</li>
-				</ul>
-			</li>
-			{% endif %}
-			<li class="my-2">
-				<a class="d-inline-flex align-items-center rounded text-decoration-none" href="#">
-					____________________________________________
-				</a>
-			</li>
-		</ul>
-	</nav>
-</aside>
+			</div>
+		</div>
+		{% endif %}
+	</div>
 
-<!-- Contenido (se genera desde productos/data/catalogo.json) -->
-<div class="bd-cheatsheet container-fluid bg-body">
-	{% for cat in categorias %}
-	<section id="{{ cat.uid }}">
-		<h2 class="sticky-xl-top fw-bold pt-3 pt-xl-5 pb-2 pb-xl-3">{{ cat.titulo }}</h2>
+	<p class="text-body-secondary small mb-3"><span id="contador"></span> productos</p>
 
+	<!-- Rejilla de productos -->
+	<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="rejilla">
+		{% for cat in categorias %}
 		{% for p in cat.productos %}
-		<article class="my-3" id="{{ p.id }}">
-			<div class="bd-heading sticky-xl-top align-self-start mt-5 mb-3 mt-xl-0 mb-xl-2">
-				<h3>{{ p.encabezado }}</h3>
-			</div>
-
-			<div>
-				<div class="bd-example-snippet bd-code-snippet">
-					<div class="bd-example m-0 border-0">
-
-						<nav>
-							<div class="nav nav-tabs mb-3" id="nav-tab-{{ p.uid }}" role="tablist">
-								<button class="nav-link active" id="nav-{{ p.uid }}-product-tab" data-bs-toggle="tab"
-									data-bs-target="#nav-{{ p.uid }}-product" type="button" role="tab"
-									aria-controls="nav-{{ p.uid }}-product" aria-selected="true">Producto</button>
-								{% if p.ficha_tecnica %}
-								<button class="nav-link" id="nav-{{ p.uid }}-Ficha-tab" data-bs-toggle="tab"
-									data-bs-target="#nav-{{ p.uid }}-Ficha" type="button" role="tab"
-									aria-controls="nav-{{ p.uid }}-Ficha" aria-selected="false">Ficha Tecnica</button>
-								{% endif %}
-								{% if p.proyectos %}
-								<button class="nav-link" id="nav-{{ p.uid }}-Proyect-tab" data-bs-toggle="tab"
-									data-bs-target="#nav-{{ p.uid }}-Proyect" type="button" role="tab"
-									aria-controls="nav-{{ p.uid }}-Proyect" aria-selected="false">Proyectos</button>
-								{% endif %}
-								{% if p.contacto %}
-								<button class="nav-link" id="nav-{{ p.uid }}-Contact-tab" data-bs-toggle="tab"
-									data-bs-target="#nav-{{ p.uid }}-Contact" type="button" role="tab"
-									aria-controls="nav-{{ p.uid }}-Contact" aria-selected="false">contactenos</button>
-								{% endif %}
-							</div>
-						</nav>
-						<div class="tab-content" id="nav-tabContent-{{ p.uid }}">
-							<div class="tab-pane fade show active" id="nav-{{ p.uid }}-product" role="tabpanel"
-								aria-labelledby="nav-{{ p.uid }}-product-tab">
-								<div class="card">
-									<div class="row g-0">
-										<div class="col-md-4">
-											<svg class="bd-placeholder-img" width="100%" height="100%"
-												xmlns="http://www.w3.org/2000/svg" role="img"
-												aria-label="{{ p.nombre }}" preserveAspectRatio="xMidYMid slice"
-												focusable="false">
-												<image href="{% static p.imagen %}" width="100%" height="100%"
-													preserveAspectRatio="none" />
-												<title>{{ p.nombre }}</title>
-												<rect class="opacity-0" width="100%" height="100%"
-													fill="var(--bs-secondary-color)" />
-												<text x="50%" y="50%" fill="#dee2e6" dy=".3em">{{ p.nombre }}</text>
-											</svg>
-										</div>
-										<div class="col-md-8">
-											<div class="card-body">
-												<h5 class="card-title">{{ p.nombre }}</h5>
-												<p class="card-text">{{ p.descripcion }}</p>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							{% if p.ficha_tecnica %}
-							<div class="tab-pane fade" id="nav-{{ p.uid }}-Ficha" role="tabpanel"
-								aria-labelledby="nav-{{ p.uid }}-Ficha-tab">
-								<svg class="bd-placeholder-img bd-placeholder-img-lg img-fluid" width="100%" height="450"
-									xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ficha tecnica: {{ p.nombre }}"
-									preserveAspectRatio="xMidYMid slice" focusable="false">
-									<title>{{ p.nombre }}</title>
-									<image href="{% static p.ficha_tecnica %}" width="100%" height="100%"
-										preserveAspectRatio="none" />
-									<rect class="opacity-0" width="100%" height="100%" fill="var(--bs-secondary-color)" />
-									<text x="50%" y="50%" fill="#dee2e6" dy=".3em">{{ p.nombre }}</text>
-								</svg>
-							</div>
-							{% endif %}
-							{% if p.proyectos %}
-							<div class="tab-pane fade" id="nav-{{ p.uid }}-Proyect" role="tabpanel"
-								aria-labelledby="nav-{{ p.uid }}-Proyect-tab">
-								<div class="container">
-									<div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-3">
-										{% for pr in p.proyectos %}
-										<div class="col" data-bs-toggle="modal" data-bs-target="#proyecto-{{ pr.uid }}">
-											<div class="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg"
-												style="background-image: url('{% static pr.portada %}');">
-												<div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-													<h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{{ pr.titulo }}</h3>
-												</div>
-											</div>
-										</div>
-										{% endfor %}
-									</div>
-								</div>
-							</div>
-							{% endif %}
-							{% if p.contacto %}
-							<div class="tab-pane fade" id="nav-{{ p.uid }}-Contact" role="tabpanel"
-								aria-labelledby="nav-{{ p.uid }}-Contact-tab">
-								<div class="container">
-									<div class="col-md-7 col-lg-8">
-										<h4 class="mb-3">Datos de contacto</h4>
-										<form class="needs-validation" novalidate>
-											<div class="row g-3">
-												<div class="col-sm-6">
-													<label for="{{ p.uid }}-firstName" class="form-label">Nombres</label>
-													<input type="text" class="form-control" id="{{ p.uid }}-firstName" required>
-												</div>
-												<div class="col-sm-6">
-													<label for="{{ p.uid }}-lastName" class="form-label">Apellidos</label>
-													<input type="text" class="form-control" id="{{ p.uid }}-lastName" required>
-												</div>
-												<div class="col-12">
-													<label for="{{ p.uid }}-username" class="form-label">Apodo</label>
-													<div class="input-group has-validation">
-														<span class="input-group-text">@</span>
-														<input type="text" class="form-control" id="{{ p.uid }}-username"
-															placeholder="Username" required>
-													</div>
-												</div>
-												<div class="col-12">
-													<label for="{{ p.uid }}-email" class="form-label">Correo electronico <span
-															class="text-body-secondary">(Optional)</span></label>
-													<input type="email" class="form-control" id="{{ p.uid }}-email"
-														placeholder="you@example.com">
-												</div>
-												<div class="col-12">
-													<label for="{{ p.uid }}-address" class="form-label">Direecion</label>
-													<input type="text" class="form-control" id="{{ p.uid }}-address"
-														placeholder="1234 Main St" required>
-												</div>
-												<div class="col-12">
-													<label for="{{ p.uid }}-address2" class="form-label">Direccion 2 <span
-															class="text-body-secondary">(Optional)</span></label>
-													<input type="text" class="form-control" id="{{ p.uid }}-address2"
-														placeholder="Apartment or suite">
-												</div>
-												<div class="col-md-5">
-													<label for="{{ p.uid }}-country" class="form-label">Pais</label>
-													<select class="form-select" id="{{ p.uid }}-country" required>
-														<option value="">Selecione...</option>
-														<option>Colombia</option>
-														<option>United States</option>
-													</select>
-												</div>
-												<div class="col-md-4">
-													<label for="{{ p.uid }}-state" class="form-label">Municipio</label>
-													<select class="form-select" id="{{ p.uid }}-state" required>
-														<option value="">Selecione...</option>
-														<option>Bogota</option>
-														<option>California</option>
-													</select>
-												</div>
-												<div class="col-md-3">
-													<label for="{{ p.uid }}-zip" class="form-label">Barrio</label>
-													<input type="text" class="form-control" id="{{ p.uid }}-zip" required>
-												</div>
-											</div>
-											<hr class="my-4">
-											<div class="form-check">
-												<input type="checkbox" class="form-check-input" id="{{ p.uid }}-same-address">
-												<label class="form-check-label" for="{{ p.uid }}-same-address">La dirección de envío
-													es la misma que mi dirección de facturación.</label>
-											</div>
-											<div class="form-check">
-												<input type="checkbox" class="form-check-input" id="{{ p.uid }}-save-info">
-												<label class="form-check-label" for="{{ p.uid }}-save-info">Guarda esta información
-													para la próxima vez.</label>
-											</div>
-											<hr class="my-4">
-											<button class="w-100 btn btn-outline-success btn-lg" type="submit">Enviar datos</button>
-										</form>
-									</div>
-								</div>
-							</div>
-							{% endif %}
-						</div>
-
+		<div class="col" data-producto data-id="{{ p.id }}" data-categoria="{{ cat.uid }}"
+			data-buscar="{{ p.titulo|lower }} {{ p.nombre|lower }} {{ p.descripcion|lower }}">
+			<div class="card producto-card h-100 shadow-sm" role="button" tabindex="0"
+				data-bs-toggle="modal" data-bs-target="#producto-{{ p.uid }}">
+				<img src="{% static p.imagen %}" class="producto-img" alt="{{ p.nombre }}" loading="lazy">
+				<div class="card-body d-flex flex-column">
+					<span class="badge text-bg-light align-self-start mb-2">{{ cat.titulo }}</span>
+					<h5 class="card-title">{{ p.nombre }}</h5>
+					<p class="card-text flex-grow-1">{{ p.descripcion|truncatewords:22 }}</p>
+					<div class="d-flex justify-content-between align-items-center mt-2">
+						<span class="btn btn-sm btn-primary">Ver detalles</span>
+						{% if p.proyectos %}
+						<small class="text-body-secondary">{{ p.proyectos|length }} proyecto{{ p.proyectos|length|pluralize }}</small>
+						{% endif %}
 					</div>
 				</div>
 			</div>
-
-		</article>
+		</div>
 		{% endfor %}
+		{% endfor %}
+	</div>
 
-	</section>
-	{% endfor %}
+	<div id="vacio" class="text-center text-body-secondary py-5 d-none">
+		<p class="h5 mb-1">No encontramos productos con esa búsqueda.</p>
+		<p class="mb-0">Prueba con otra palabra o elige «Todos».</p>
+	</div>
+</div>
 
-	<!-- Galerías de proyectos: un modal por proyecto (aunque salga en varios productos) -->
-	{% for pr in proyectos %}
-	<div class="modal fade" id="proyecto-{{ pr.uid }}" tabindex="-1"
-		aria-labelledby="proyecto-{{ pr.uid }}-titulo" aria-hidden="true">
-		<div class="modal-dialog modal-fullscreen">
-			<div class="modal-content bg-dark text-white">
-				<div class="modal-header border-0">
-					<h1 class="modal-title fs-4 text-center w-100" id="proyecto-{{ pr.uid }}-titulo">{{ pr.titulo }}</h1>
-					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
-						aria-label="Close"></button>
+<!-- Detalle de cada producto -->
+{% for cat in categorias %}
+{% for p in cat.productos %}
+<div class="modal fade" id="producto-{{ p.uid }}" tabindex="-1" aria-labelledby="producto-{{ p.uid }}-titulo"
+	aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+		<div class="modal-content">
+			<div class="modal-header">
+				<div>
+					<span class="badge text-bg-light mb-1">{{ cat.titulo }}</span>
+					<h2 class="modal-title fs-4" id="producto-{{ p.uid }}-titulo">{{ p.nombre }}</h2>
 				</div>
-				<div class="modal-body">
-					<div class="row d-flex justify-content-center row-cols-4 row-cols-md-5 row-cols-lg-5 g-4">
-						{% for imagen in pr.imagenes %}
-						<div class="col d-flex justify-content-center">
-							<div class="card overflow-hidden text-bg-dark rounded-4 card-animate"
-								style="background-image: url('{% static imagen %}');
-									height: 400px; width: 300px;
-									background-size: cover;
-									background-position: center;
-									background-repeat: no-repeat; ">
-								<div class="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-									<h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold"></h3>
-								</div>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+			</div>
+			<div class="modal-body">
+				<ul class="nav nav-pills mb-3" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pp-{{ p.uid }}-info"
+							type="button" role="tab">Producto</button>
+					</li>
+					{% if p.ficha_tecnica %}
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" data-bs-toggle="pill" data-bs-target="#pp-{{ p.uid }}-ficha"
+							type="button" role="tab">Ficha técnica</button>
+					</li>
+					{% endif %}
+					{% if p.proyectos %}
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" data-bs-toggle="pill" data-bs-target="#pp-{{ p.uid }}-proy"
+							type="button" role="tab">Proyectos ({{ p.proyectos|length }})</button>
+					</li>
+					{% endif %}
+				</ul>
+				<div class="tab-content">
+					<div class="tab-pane fade show active" id="pp-{{ p.uid }}-info" role="tabpanel">
+						<div class="row g-4">
+							<div class="col-md-5">
+								<img src="{% static p.imagen %}" class="img-fluid rounded-3 w-100" alt="{{ p.nombre }}" loading="lazy">
+							</div>
+							<div class="col-md-7">
+								<p>{{ p.descripcion }}</p>
+								<a class="btn btn-success" href="{% url 'contactenos' %}">Solicitar cotización</a>
 							</div>
 						</div>
-						{% endfor %}
 					</div>
+					{% if p.ficha_tecnica %}
+					<div class="tab-pane fade text-center" id="pp-{{ p.uid }}-ficha" role="tabpanel">
+						<img src="{% static p.ficha_tecnica %}" class="ficha-img rounded-3 mb-3"
+							alt="Ficha técnica: {{ p.nombre }}" loading="lazy">
+						<div><a class="btn btn-outline-secondary btn-sm" href="{% static p.ficha_tecnica %}"
+								target="_blank" rel="noopener">Abrir en tamaño completo</a></div>
+					</div>
+					{% endif %}
+					{% if p.proyectos %}
+					<div class="tab-pane fade" id="pp-{{ p.uid }}-proy" role="tabpanel">
+						<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+							{% for pr in p.proyectos %}
+							<div class="col">
+								<div class="card proyecto-mini h-100 shadow-sm" role="button" tabindex="0"
+									data-proyecto="#proyecto-{{ pr.uid }}">
+									<img src="{% static pr.portada %}" alt="{{ pr.titulo }}" loading="lazy">
+									<div class="card-body py-2"><h6 class="card-title mb-0">{{ pr.titulo }}</h6></div>
+								</div>
+							</div>
+							{% endfor %}
+						</div>
+					</div>
+					{% endif %}
 				</div>
-				<div class="modal-footer border-0"></div>
 			</div>
 		</div>
 	</div>
-	{% endfor %}
-
 </div>
-<main></main>
-{% endblock %} {% block js %}
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+{% endfor %}
+{% endfor %}
+
+<!-- Galerías de proyectos: un modal por proyecto (aunque salga en varios productos) -->
+{% for pr in proyectos %}
+<div class="modal fade" id="proyecto-{{ pr.uid }}" tabindex="-1"
+	aria-labelledby="proyecto-{{ pr.uid }}-titulo" aria-hidden="true">
+	<div class="modal-dialog modal-fullscreen">
+		<div class="modal-content bg-dark text-white">
+			<div class="modal-header border-0">
+				<h1 class="modal-title fs-4 text-center w-100" id="proyecto-{{ pr.uid }}-titulo">{{ pr.titulo }}</h1>
+				<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+					aria-label="Cerrar"></button>
+			</div>
+			<div class="modal-body">
+				<div class="row d-flex justify-content-center row-cols-4 row-cols-md-5 row-cols-lg-5 g-4">
+					{% for imagen in pr.imagenes %}
+					<div class="col d-flex justify-content-center">
+						<div class="card overflow-hidden text-bg-dark rounded-4 card-animate"
+							style="background-image: url('{% static imagen %}');
+								height: 400px; width: 300px;
+								background-size: cover;
+								background-position: center;
+								background-repeat: no-repeat; ">
+						</div>
+					</div>
+					{% endfor %}
+				</div>
+			</div>
+			<div class="modal-footer border-0"></div>
+		</div>
+	</div>
+</div>
+{% endfor %}
 
 <script>
-	// Scrip para bajar la pagina cuando se llame desde el # que es una seccion
-	$(document).ready(function () {
-		if (window.location.hash) {
-			var target = $(window.location.hash);
-			if (target.length) {
-				$('html, body').animate({
-					scrollTop: target.offset().top
-				}, 10);  // 1000 milisegundos para un desplazamiento suave
+	document.addEventListener('DOMContentLoaded', function () {
+		var tarjetas = Array.prototype.slice.call(document.querySelectorAll('[data-producto]'));
+		var buscador = document.getElementById('buscador');
+		var contador = document.getElementById('contador');
+		var vacio = document.getElementById('vacio');
+		var botones = Array.prototype.slice.call(document.querySelectorAll('[data-filtro]'));
+		var categoria = 'todos';
+
+		function filtrar() {
+			var q = buscador.value.trim().toLowerCase();
+			var visibles = 0;
+			tarjetas.forEach(function (t) {
+				var ok = (categoria === 'todos' || t.dataset.categoria === categoria) &&
+					(!q || t.dataset.buscar.indexOf(q) !== -1);
+				t.classList.toggle('d-none', !ok);
+				if (ok) visibles++;
+			});
+			contador.textContent = visibles;
+			vacio.classList.toggle('d-none', visibles > 0);
+		}
+
+		botones.forEach(function (b) {
+			b.addEventListener('click', function () {
+				categoria = b.dataset.filtro;
+				botones.forEach(function (x) {
+					var activo = x === b;
+					x.classList.toggle('btn-primary', activo);
+					x.classList.toggle('btn-outline-primary', !activo);
+				});
+				filtrar();
+			});
+		});
+		buscador.addEventListener('input', filtrar);
+		filtrar();
+
+		// Abrir una tarjeta con Enter o espacio (accesibilidad con teclado)
+		document.querySelectorAll('.producto-card, .proyecto-mini').forEach(function (c) {
+			c.addEventListener('keydown', function (e) {
+				if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
+			});
+		});
+
+		// Desde un producto, abrir la galería de un proyecto (cierra primero el producto)
+		document.querySelectorAll('[data-proyecto]').forEach(function (b) {
+			b.addEventListener('click', function () {
+				var actual = b.closest('.modal');
+				var destino = document.querySelector(b.dataset.proyecto);
+				actual.addEventListener('hidden.bs.modal', function () {
+					bootstrap.Modal.getOrCreateInstance(destino).show();
+				}, { once: true });
+				bootstrap.Modal.getInstance(actual).hide();
+			});
+		});
+
+		// Enlaces como /productos/#Liviana_eco (menú del sitio): abren ese producto
+		function abrirPorHash() {
+			var id = decodeURIComponent(location.hash.slice(1));
+			if (!id) return;
+			// /productos/#Estanterias (menú del sitio): activa ese filtro de categoría
+			var pill = botones.filter(function (x) { return x.dataset.id === id; })[0];
+			if (pill) { pill.click(); document.getElementById('catalogo').scrollIntoView(); return; }
+			var t = tarjetas.filter(function (x) { return x.dataset.id === id; })[0];
+			if (t) {
+				var modal = document.querySelector(t.querySelector('[data-bs-target]').dataset.bsTarget);
+				bootstrap.Modal.getOrCreateInstance(modal).show();
 			}
 		}
-	});
+		abrirPorHash();
+		window.addEventListener('hashchange', abrirPorHash);
 
-	// Scrip para bajar la pagina cuando se cargue 
-	window.addEventListener("load", function () {
-		// Desplazar la página hacia abajo unos 200 píxeles
-		window.scrollTo(0, 150); // Cambia 200 por la cantidad de píxeles que desees
-	});
-
-	// Escuchar el evento de desplazamiento cuando se suba mucho
-	window.addEventListener("scroll", function () {
-		// Verificar si el usuario intenta desplazarse hacia arriba
-		if (window.scrollY < 1) {
-			// Cambia 200 por la cantidad de píxeles que desees eliminar
-			// Si intentan desplazarse hacia arriba, ajustar automáticamente la posición de desplazamiento
-			window.scrollTo(0, 150); // Cambia 200 por la cantidad de píxeles que desees
-		}
-	});
-
-	document.querySelectorAll('.card-animate').forEach((card) => {
-		card.addEventListener('click', function (event) {
-			if (this.classList.contains('active')) {
-				this.classList.remove('active');
-			} else {
-				// Elimina 'active' de todas las tarjetas antes de activar la seleccionada
-				document.querySelectorAll('.card-animate').forEach((el) => el.classList.remove('active'));
-
-				// Añade 'active' a la tarjeta seleccionada
-				this.classList.add('active');
-			}
-
-			// Evitar la propagación del evento para que no se cierre automáticamente
-			event.stopPropagation();
+		// Zoom de las fotos en las galerías de proyectos
+		document.querySelectorAll('.card-animate').forEach(function (card) {
+			card.addEventListener('click', function (event) {
+				var activa = this.classList.contains('active');
+				document.querySelectorAll('.card-animate').forEach(function (el) { el.classList.remove('active'); });
+				if (!activa) this.classList.add('active');
+				event.stopPropagation();
+			});
+		});
+		document.addEventListener('click', function () {
+			document.querySelectorAll('.card-animate').forEach(function (c) { c.classList.remove('active'); });
 		});
 	});
-
-	// Cerrar la tarjeta activa al hacer clic fuera de la tarjeta
-	document.addEventListener('click', function () {
-		document.querySelectorAll('.card-animate').forEach((card) => {
-			card.classList.remove('active');
-		});
-	});
-
-
-
-
-
 </script>
-
+<main></main>
+{% endblock %}
+{% block js %}
 <script src="../static/js/cheatsheet.js"></script>
 <script src="../static/js/color-modes.js"></script>
 {% endblock %}

@@ -4,7 +4,7 @@
     "Para agregar una categoría: agregue un bloque a 'categorias' (aparece sola en el menú y en la página).",
     "Un elemento de una categoría es un producto, o un grupo: {\"subcategoria\": \"Nombre\", \"productos\": [...]}.",
     "Las rutas de imágenes y PDFs son relativas a la carpeta static/ (respete mayúsculas y minúsculas).",
-    "Campos opcionales de producto: encabezado, nombre, ficha_tecnica, proyectos (lista de ids de 'proyectos'), contacto (true/false).",
+    "Campos opcionales de producto: encabezado, nombre, ficha_tecnica, proyectos (lista de ids de 'proyectos').",
     "Campo opcional de proyecto: portada (por defecto, la primera imagen)."
   ],
   "descargas": [
@@ -45,8 +45,7 @@
             "World-Cargo-Group",
             "Snr",
             "Informatica-Documental"
-          ],
-          "contacto": true
+          ]
         },
         {
           "id": "Estanteria_pesada",
@@ -58,8 +57,7 @@
             "Business-People-Unlimited",
             "Consolidacion-Territorial",
             "Ecopetrol"
-          ],
-          "contacto": true
+          ]
         },
         {
           "id": "Estanteria_semipesada",
@@ -72,8 +70,7 @@
             "Business-People-Unlimited2",
             "Electrohuila",
             "Panamericana"
-          ],
-          "contacto": true
+          ]
         },
         {
           "id": "Estanteria_bibliofijos",
@@ -85,8 +82,7 @@
           "proyectos": [
             "Sanidad",
             "convoy"
-          ],
-          "contacto": true
+          ]
         },
         {
           "subcategoria": "Estanteria liviana",
@@ -100,8 +96,7 @@
               "ficha_tecnica": "images/Liviana-eco/Ficha tecnica.png",
               "proyectos": [
                 "invima"
-              ],
-              "contacto": true
+              ]
             },
             {
               "id": "Liviana_standard",
@@ -113,8 +108,7 @@
               "ficha_tecnica": "images/Liviana-Standard/Ficha tecnica.png",
               "proyectos": [
                 "invima"
-              ],
-              "contacto": true
+              ]
             }
           ]
         },
@@ -128,8 +122,7 @@
             "Doc-Inteligentes",
             "mountain-food",
             "JAPON-KOREA"
-          ],
-          "contacto": true
+          ]
         },
         {
           "id": "Estanteria_cantilever",
@@ -140,8 +133,7 @@
           "ficha_tecnica": "images/cantiliver/Ficha Tecnica.png",
           "proyectos": [
             "cantiliver"
-          ],
-          "contacto": true
+          ]
         }
       ]
     },
