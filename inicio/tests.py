@@ -39,6 +39,32 @@ class PaginaInicioTests(TestCase):
         for p in pagina["productos"]["items"]:
             self.assertIn(p["titulo"], html)
 
+    def test_menu_compartido_conserva_anclas_y_controles(self):
+        from productos.catalogo import cargar_catalogo
+        for ruta in ("/", "/nosotros/", "/productos/", "/contactenos/"):
+            with self.subTest(ruta=ruta):
+                respuesta = self.client.get(ruta)
+                self.assertEqual(respuesta.status_code, 200)
+                self.assertContains(respuesta, "css/encabezado-moderno.css")
+                self.assertContains(respuesta, "js/encabezado-moderno.js")
+                self.assertContains(respuesta, 'data-bs-auto-close="outside"')
+                for categoria in cargar_catalogo()["categorias"]:
+                    self.assertContains(respuesta, 'href="/productos/#%s"' % categoria["uid"])
+                    for producto in categoria["productos"]:
+                        self.assertContains(respuesta, 'href="/productos/#%s"' % producto["id"])
+
+    def test_pie_compartido_se_alimenta_de_json(self):
+        sitio = cargar_json('sitio')
+        for ruta in ('/', '/nosotros/', '/productos/', '/contactenos/'):
+            with self.subTest(ruta=ruta):
+                respuesta = self.client.get(ruta)
+                self.assertContains(respuesta, 'css/pie-moderno.css')
+                self.assertContains(respuesta, sitio['pie']['descripcion'])
+                self.assertContains(respuesta, sitio['pie']['boton_texto'])
+                for dato in sitio['pie']['enlaces'] + sitio['pie']['contacto']:
+                    self.assertContains(respuesta, dato['texto'])
+                self.assertContains(respuesta, 'href="/contactenos/"')
+
     def test_enlaces_de_inicio_json_apuntan_a_destinos_validos(self):
         def enlaces(x):
             if isinstance(x, dict):

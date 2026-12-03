@@ -33,6 +33,8 @@
   ],
   "pie": {
     "descripcion": "Excelencia en Innovación y Logística: Más de 20 años liderando la fabricación de Racks Industriales y Mobiliario de élite. Descubra la diferencia en Estancol.",
+    "boton_texto": "Hablemos de tu proyecto",
+    "boton_enlace": "pagina:contactenos",
     "enlaces_titulo": "Te puede interesar",
     "enlaces": [
       {
@@ -102,6 +104,7 @@
     "anterior": "Anterior",
     "siguiente": "Siguiente",
     "diapositiva": "Diapositiva",
-    "menu": "Abrir menú"
+    "menu": "Abrir menú",
+    "ver_catalogo": "Ver productos de"
   }
 }

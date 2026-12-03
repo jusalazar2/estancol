@@ -3,9 +3,14 @@ from django.shortcuts import render, redirect
 from django.core.mail import EmailMessage
 from django.contrib import messages
 from django.conf import settings
+from inicio.contenido import cargar_json
+
 
 def cargarInicio(request):
-    return render(request, 'contactenos.html')
+    return render(request, 'contactenos.html', {
+        'contacto': cargar_json('contacto'),
+        'formulario': cargar_json('inicio')['contacto']['formulario'],
+    })
 
 def enviar_correo(request):
     if request.method == 'POST':
@@ -71,4 +76,4 @@ OBSERVACIONES / MEDIDAS:
 
         return redirect('contactenos')
 
-    return render(request, 'contactenos.html')
+    return cargarInicio(request)

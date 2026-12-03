@@ -1,181 +1,55 @@
-
 {% extends 'base.html' %}
+{% load static enlaces %}
 
-{% block svg %}
-
-<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
-  <symbol id="check2" viewBox="0 0 16 16">
-    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-  </symbol>
-  <symbol id="circle-half" viewBox="0 0 16 16">
-    <path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/>
-  </symbol>
-  <symbol id="moon-stars-fill" viewBox="0 0 16 16">
-    <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
-    <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
-  </symbol>
-  <symbol id="sun-fill" viewBox="0 0 16 16">
-    <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
-  </symbol>
-</svg>
-{% endblock %}
+{% block titulo %}{{ contacto.titulo_pagina }}{% endblock %}
+{% block css2 %}<link rel="stylesheet" href="{% static 'css/contacto-moderno.css' %}">{% endblock %}
 
 {% block content %}
-
-<div class="container">
-<main>
-    <div class="py-5 text-center">
-      <img class="d-block mx-auto mb-4" src="../static/images/Logo-ESTANCOL-500X120.png" alt="" width="120" height="57">
-      <h2>Te llamamos !</h2>
-      <p class="lead">¡Gracias por ponerte en contacto con nosotros! Estamos emocionados de ayudarte. Por favor, déjanos tu mensaje y la información de contacto, y nos comunicaremos contigo lo antes posible para atender tus necesidades. Tu satisfacción es nuestra prioridad, y estamos aquí para proporcionarte la mejor experiencia posible. ¡Esperamos hablar contigo pronto!</p>
-    </div>
-
-    <div class="row g-5">
-      <div class="col-md-5 col-lg-4 order-md-last">
-        <h4 class="d-flex justify-content-between align-items-center mb-3">
-          <span class="text-primary">Horarios de atencion</span>
-          <span class="badge bg-primary rounded-pill">*</span>
-        </h4>
-        <ul class="list-group mb-3">
-          <li class="list-group-item d-flex justify-content-between lh-sm">
-            <div>
-              <h6 class="my-0">Lunes</h6>
-              <small class="text-body-secondary">8 Am - 5 PM</small>
-            </div>
-            <span class="text-body-secondary">8 Horas </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between lh-sm">
-            <div>
-              <h6 class="my-0">Martes</h6>
-              <small class="text-body-secondary">8 Am - 5 PM</small>
-            </div>
-            <span class="text-body-secondary">8 Horas </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between lh-sm">
-            <div>
-              <h6 class="my-0">Miercoles</h6>
-              <small class="text-body-secondary">8 Am - 5 PM</small>
-            </div>
-            <span class="text-body-secondary">8 Horas </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between lh-sm">
-            <div>
-              <h6 class="my-0">Jueves</h6>
-              <small class="text-body-secondary">8 Am - 5 PM</small>
-            </div>
-            <span class="text-body-secondary">8 Horas </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between lh-sm">
-            <div>
-              <h6 class="my-0">Viernes</h6>
-              <small class="text-body-secondary">8 Am - 5 PM</small>
-            </div>
-            <span class="text-body-secondary">8 Horas </span>
-          </li>
-          <li class="list-group-item d-flex justify-content-between bg-body-tertiary">
-            <div class="text-success">
-              <h6 class="my-0">Sabado</h6>
-              <small class="text-body-secondary">8 Am - 1 PM</small>
-            </div>
-            <span class="text-body-secondary">5 Horas </span>
-          </li>
-         
-        </ul>  
-        
+<main class="contacto-pagina">
+  <section class="contacto-hero" aria-labelledby="contacto-titulo">
+    <div class="container contacto-hero__inner">
+      <div class="contacto-hero__copy">
+        <p class="contacto-hero__eyebrow"><span aria-hidden="true"></span>{{ contacto.antetitulo }}</p>
+        <h1 id="contacto-titulo">{{ contacto.titulo }}</h1>
+        <p class="contacto-hero__description">{{ contacto.descripcion }}</p>
+        <a class="contacto-hero__button" href="#solicitud">{{ contacto.boton }} <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="col-md-7 col-lg-8">
-        <h4 class="mb-3">Datos de contacto</h4>
-        <form class="needs-validation" novalidate action="{% url 'enviar_correo' %}" method="POST">
-          {% csrf_token %}
-          <div class="row g-3">
-            
-            <h5 class="mb-1 mt-4 text-primary">Información Comercial</h5>
-            
-            <div class="col-md-6">
-              <label for="nombre_empresa" class="form-label">Nombre o Razón Social</label>
-              <input type="text" class="form-control" id="nombre_empresa" name="nombre_empresa" placeholder="Ej. Juan Pérez o Empresa SAS" required>
-              <div class="invalid-feedback">Por favor ingrese su nombre o el de su empresa.</div>
-            </div>
-
-            <div class="col-md-6">
-              <label for="telefono" class="form-label">Teléfono / Celular de contacto</label>
-              <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej. 312 345 6789" required>
-              <div class="invalid-feedback">Un número de contacto es requerido.</div>
-            </div>
-
-            <div class="col-12">
-              <label for="correo" class="form-label">Correo electrónico</label>
-              <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
-              <div class="invalid-feedback">Ingrese un correo válido para enviarle la cotización.</div>
-            </div>
-
-            <h5 class="mb-1 mt-4 text-primary">Detalles de Ubicación</h5>
-
-            <div class="col-md-4">
-              <label for="pais" class="form-label">País</label>
-              <select class="form-select" id="pais" name="pais" required>
-                <option value="">Seleccione...</option>
-                <option value="Colombia" selected>Colombia</option>
-                <option value="Otro">Otro</option>
-              </select>
-            </div>
-
-            <div class="col-md-4">
-              <label for="municipio" class="form-label">Ciudad / Municipio</label>
-              <input type="text" class="form-control" id="municipio" name="municipio" placeholder="Ej. Bogotá" required>
-            </div>
-
-            <div class="col-md-4">
-              <label for="direccion" class="form-label">Dirección exacta</label>
-              <input type="text" class="form-control" id="direccion" name="direccion" required>
-            </div>
-
-            <h5 class="mb-1 mt-4 text-primary">Requerimientos del Proyecto</h5>
-
-            <div class="col-md-6">
-              <label for="tipo_estanteria" class="form-label">Tipo de Estantería de interés</label>
-              <select class="form-select" id="tipo_estanteria" name="tipo_estanteria" required>
-                <option value="">Seleccione una opción...</option>
-                <option value="Carga Pesada (Paletización)">Carga Pesada (Paletización)</option>
-                <option value="Carga Semipesada (Picking)">Carga Semipesada (Picking)</option>
-                <option value="Carga Liviana (Ángulo ranurado)">Carga Liviana (Ángulo ranurado)</option>
-                <option value="Mezzanine / Estructura">Mezzanine / Estructura</option>
-                <option value="Cantilever">Cantilever</option>
-                <option value="Drive-in / Drive-through">Drive-in / Drive-through</option>
-                <option value="No estoy seguro / Necesito asesoría">No estoy seguro / Necesito asesoría</option>
-              </select>
-            </div>
-
-            <div class="col-md-6">
-              <label for="capacidad_carga" class="form-label">Capacidad de carga esperada (por nivel)</label>
-              <select class="form-select" id="capacidad_carga" name="capacidad_carga">
-                <option value="No especificada">Seleccione (Opcional)...</option>
-                <option value="Menos de 100 kg">Menos de 100 kg</option>
-                <option value="De 100 kg a 500 kg">De 100 kg a 500 kg</option>
-                <option value="De 500 kg a 1000 kg">De 500 kg a 1000 kg</option>
-                <option value="Más de 1000 kg">Más de 1000 kg</option>
-              </select>
-            </div>
-
-            <div class="col-12">
-              <label for="observaciones" class="form-label">Observaciones Adicionales</label>
-              <textarea class="form-control" id="observaciones" name="observaciones" rows="4" placeholder="Indique las dimensiones del espacio (Alto, Ancho, Fondo), el tipo de producto a almacenar, o cualquier otro requerimiento específico..." required></textarea>
-              <div class="invalid-feedback">Por favor, detalle brevemente su requerimiento.</div>
-            </div>
-          </div>
-
-          <hr class="my-4">  
-
-          <button class="w-100 btn btn-success btn-lg" type="submit">Solicitar Cotización</button>
-        </form>
-
-        {% if messages %}
-          {% for message in messages %}
-            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
-          {% endfor %}
-        {% endif %}
+      <div class="contacto-hero__graphic" aria-hidden="true">
+        <span class="contacto-hero__graphic-line"></span><span class="contacto-hero__graphic-line"></span><span class="contacto-hero__graphic-line"></span>
+        <div class="contacto-hero__graphic-label">ESTANCOL <span> / </span> CONTACTO</div>
       </div>
     </div>
-  </main>
-</div>
+  </section>
+
+  <section class="contacto-contenido" id="solicitud" aria-label="Solicitud de cotización">
+    <div class="container">
+      {% if messages %}
+      <div class="contacto-mensajes" aria-live="polite">
+        {% for message in messages %}<div class="alert alert-{{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="contacto-layout">
+        <div class="contacto-form-card">{% include '_formulario.html' with formulario=formulario %}</div>
+        <aside class="contacto-sidebar" aria-label="Información de contacto">
+          <section class="contacto-info-card">
+            <div class="contacto-info-card__icon" aria-hidden="true">◷</div>
+            <h2>{{ contacto.horarios_titulo }}</h2>
+            <p>{{ contacto.horarios_descripcion }}</p>
+            <dl class="contacto-horarios">
+              {% for horario in contacto.horarios %}<div><dt>{{ horario.dia }}</dt><dd>{{ horario.horas }}</dd></div>{% endfor %}
+            </dl>
+          </section>
+          <section class="contacto-info-card contacto-info-card--channels">
+            <div class="contacto-info-card__icon" aria-hidden="true">✉</div>
+            <h2>{{ contacto.contacto_titulo }}</h2>
+            <p>{{ contacto.contacto_descripcion }}</p>
+            <ul class="contacto-canales">
+              {% for canal in sitio.pie.contacto %}{% with destino=canal.enlace|enlace %}<li>{% if destino != '#' %}<a href="{{ destino }}">{{ canal.texto }} <span aria-hidden="true">→</span></a>{% else %}<span class="contacto-canales__texto">{{ canal.texto }}</span>{% endif %}</li>{% endwith %}{% endfor %}
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
 {% endblock %}
