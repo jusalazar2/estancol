@@ -101,37 +101,6 @@
       }
     </style>
 
-    <!-- Style Boton de menu -->
-    <style type="text/css">
-      /* ============ desktop view ============ */
-      @media all and (min-width: 992px) {
-        .dropdown-menu li{
-          position: relative;
-        }
-        .dropdown-menu .submenu{ 
-          display: none;
-          position: absolute;
-          left:100%; top:-7px;
-        }
-        .dropdown-menu .submenu-left{ 
-          right:100%; left:auto;
-        }
-        .dropdown-menu > li:hover{ background-color: #22a11d }
-        .dropdown-menu > li:hover > .submenu{
-          display: block;
-        }
-      }	
-      /* ============ desktop view .end// ============ */
-      
-      /* ============ small devices ============ */
-      @media (max-width: 991px) {
-        .dropdown-menu .dropdown-menu{
-            margin-left:0.7rem; margin-right:0.7rem; margin-bottom: .5rem;
-        }
-      }	
-      /* ============ small devices .end// ============ */
-    </style>  
-
     <!-- Style imagenes hover -->
     <style type="text/css">
       .image-zoom {
@@ -202,13 +171,14 @@
     <link href="../static/css/carousel.css" rel="stylesheet">
     <link href="../static/css/features.css" rel="stylesheet">
     <link href="../static/css/checkout.css" rel="stylesheet">
+    <link href="{% static 'css/encabezado-moderno.css' %}" rel="stylesheet">
+    <link href="{% static 'css/pie-moderno.css' %}" rel="stylesheet">
     {% block css2 %}
     {% endblock %}
   </head>
   <body class="bg-body-tertiary" >
 
-    {% block svg %}
-    {% endblock %}
+    {% block svg %}{% include '_iconos_tema.html' %}{% endblock %}
     
     <!-- start button style -->
     <div class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle">
@@ -247,168 +217,12 @@
     </div>
     <!-- end button style -->
 
-    <!-- start TOP BAR -->
-    <header class="fixed-top ">
-      <nav class="navbar navbar-expand-lg bg-body-tertiary rounded" aria-label="{{ sitio.marca.nombre }}">
-        <div class="container-fluid">
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample11" aria-controls="navbarsExample11" aria-expanded="false" aria-label="{{ sitio.interfaz.menu }}">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="collapse navbar-collapse d-lg-flex" id="navbarsExample11">
-            <a class="navbar-brand col-lg-1 me-0 link-zoom" href="{% url 'inicio' %}">
-              <img src="{% static sitio.marca.logo %}" alt="{{ sitio.marca.alt }}">
-            </a>
-
-            <ul class="navbar-nav col-lg-7 justify-content-lg-center">
-              {% for item in sitio.menu %}
-              {% if item.catalogo %}
-              <li class="nav-item dropdown li-zoom">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ item.texto }} 
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    {% for cat in menu_catalogo %}
-                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ cat.uid }}">{{ cat.titulo }} &raquo;</a>
-                        <ul class="submenu dropdown-menu">
-                            {% for e in cat.elementos %}
-                            {% if e.subcategoria %}
-                            <li><a class="dropdown-item" href="#" data-submenu>{{ e.subcategoria }} &raquo;</a>
-                                <ul class="submenu dropdown-menu">
-                                    {% for p in e.productos %}
-                                    <li><a class="dropdown-item" href="{% url 'productos' %}#{{ p.id }}">{{ p.titulo }}</a></li>
-                                    {% endfor %}
-                                </ul>
-                            </li>
-                            {% else %}
-                            <li><a class="dropdown-item" href="{% url 'productos' %}#{{ e.producto.id }}">{{ e.producto.titulo }}</a></li>
-                            {% endif %}
-                            {% endfor %}
-                        </ul>
-                    </li>
-                    {% endfor %}
-                </ul>
-              </li>
-              {% else %}
-              <li class="nav-item li-zoom">
-                <a class="nav-link" href="{{ item.enlace|enlace }}">{{ item.texto }}</a>
-              </li>
-              {% endif %}
-              {% endfor %}
-              <!-- Menu de un solo nivel 
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">  More items  </a>
-                  <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="#"> Dropdown item 1 </a></li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 2 &raquo; </a>
-                    <ul class="submenu dropdown-menu">
-                      <li><a class="dropdown-item" href="#">Submenu item 1</a></li>
-                      <li><a class="dropdown-item" href="#">Submenu item 2</a></li>
-                      <li><a class="dropdown-item" href="#">Submenu item 3</a></li>
-                  </ul>
-                  </li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 3 &raquo; </a>
-                    <ul class="submenu dropdown-menu">
-                      <li><a class="dropdown-item" href="#">Another submenu 1</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 2</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 3</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 4</a></li>
-                  </ul>
-                  </li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 4 &raquo;</a>
-                    <ul class="submenu dropdown-menu">
-                      <li><a class="dropdown-item" href="#">Another submenu 1</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 2</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 3</a></li>
-                      <li><a class="dropdown-item" href="#">Another submenu 4</a></li>
-                  </ul>
-                  </li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 5 </a></li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 6 </a></li>
-                  </ul>
-              </li> -->
-              <!-- Menu de dos niveles
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">  Treeview menu  </a>
-                  <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="#"> Dropdown item 1 </a></li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 2 &raquo; </a>
-                    <ul class="submenu dropdown-menu">
-                      <li><a class="dropdown-item" href="#">Submenu item 1</a></li>
-                      <li><a class="dropdown-item" href="#">Submenu item 2</a></li>
-                      <li><a class="dropdown-item" href="#">Submenu item 3 &raquo; </a>
-                        <ul class="submenu dropdown-menu">
-                          <li><a class="dropdown-item" href="#">Multi level 1</a></li>
-                          <li><a class="dropdown-item" href="#">Multi level 2</a></li>
-                      </ul>
-                      </li>
-                      <li><a class="dropdown-item" href="#">Submenu item 4</a></li>
-                      <li><a class="dropdown-item" href="#">Submenu item 5</a></li>
-                  </ul>
-                  </li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 3 </a></li>
-                  <li><a class="dropdown-item" href="#"> Dropdown item 4 </a>
-                  </ul>
-              </li>  -->  
-            </ul>
-
-           
-            <!-- start TOP BAR 
-            <div class="d-lg-flex col-lg-4 justify-content-lg-end">
-              <form class="col-12 col-lg-auto mb-3 mb-lg-0 me-lg-3" role="search">
-                <input type="search" class="form-control form-control-dark" placeholder="Search..." aria-label="Search">
-              </form>
-              <button class="btn btn-outline-success me-2">Login</button>
-              <button class="btn btn-warning">Sign-up</button>
-            </div>
-            -->
-          </div>
-        </div>
-      </nav>
-    </header>
-    <!-- end TOP BAR -->
+    {% include '_encabezado.html' %}
 
     {% block content %}
     {% endblock %}
 
-    <!-- start FOOTER 2 (textos y enlaces desde inicio/data/sitio.json) -->
-    <div class="container">
-      <footer class="py-5">
-        <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top"></div>
-        <div class="row">
-          <div class="col-12 col-md-4 mb-3">
-            <h5>{{ sitio.pie.descripcion }}</h5>
-          </div>
-          <div class="col-6 col-md-4 mb-3">
-            <h5>{{ sitio.pie.enlaces_titulo }}</h5>
-            <ul class="nav flex-column">
-              {% for e in sitio.pie.enlaces %}
-              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}" class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-          <div class="col-6 col-md-4 mb-4">
-            <h5>{{ sitio.pie.contacto_titulo }}</h5>
-            <ul class="nav flex-column">
-              {% for e in sitio.pie.contacto %}
-              <li class="nav-item mb-2"><a href="{{ e.enlace|enlace }}"{% if e.enlace|externo %} target="_blank" rel="noopener"{% endif %} class="nav-link p-0 text-body-secondary">{{ e.texto }}</a></li>
-              {% endfor %}
-            </ul>
-          </div>
-        </div>
-        <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
-          <p>&copy; {% now "Y" %} {{ sitio.pie.derechos }}</p>
-          {% if sitio.pie.redes %}
-          <ul class="list-unstyled d-flex">
-            {% for r in sitio.pie.redes %}
-            <li class="ms-3"><a class="link-body-emphasis" href="{{ r.enlace|enlace }}" target="_blank" rel="noopener" aria-label="{{ r.nombre }}"><i class="fa fa-{{ r.icono }} fa-lg"></i></a></li>
-            {% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-      </footer>
-    </div>
-    <!-- end FOOTER 2-->
+    {% include '_pie.html' %}
 
     <!-- Button Whatsapp Structure 
     https://www.youtube.com/watch?v=wnOMA7qBu2w&t=751s - Video poniendo boton whatsapp
@@ -453,54 +267,7 @@
               defaultMsg : 'Hola *Estancol*. Necesito más información sobre Estancol https://www.estancol.co',
           });
       </script>
-      <!-- Plugin JS file menu desplegable-->
-      <script type="text/javascript">
-        //	window.addEventListener("resize", function() {
-        //		"use strict"; window.location.reload(); 
-        //	});
-          document.addEventListener("DOMContentLoaded", function(){
-              /////// Prevent closing from click inside dropdown
-            document.querySelectorAll('.dropdown-menu').forEach(function(element){
-              element.addEventListener('click', function (e) {
-                e.stopPropagation();
-              });
-            })
-            // make it as accordion for smaller screens
-            if (window.innerWidth < 992) {
-  
-              // close all inner dropdowns when parent is closed
-              document.querySelectorAll('.navbar .dropdown').forEach(function(everydropdown){
-                everydropdown.addEventListener('hidden.bs.dropdown', function () {
-                  // after dropdown is hidden, then find all submenus
-                    this.querySelectorAll('.submenu').forEach(function(everysubmenu){
-                      // hide every submenu as well
-                      everysubmenu.style.display = 'none';
-                    });
-                })
-              });
-              
-              document.querySelectorAll('.dropdown-menu a').forEach(function(element){
-                element.addEventListener('click', function (e) {
-            
-                    let nextEl = this.nextElementSibling;
-                    if(nextEl && nextEl.classList.contains('submenu')) {	
-                      // prevent opening link if link needs to open dropdown
-                      e.preventDefault();
-                      console.log(nextEl);
-                      if(nextEl.style.display == 'block'){
-                        nextEl.style.display = 'none';
-                      } else {
-                        nextEl.style.display = 'block';
-                      }
-  
-                    }
-                });
-              })
-            }
-            // end if innerWidth
-          }); 
-        // DOMContentLoaded  end
-      </script>
+      <script src="{% static 'js/encabezado-moderno.js' %}"></script>
 
       {% block js %}
       {% endblock %}
